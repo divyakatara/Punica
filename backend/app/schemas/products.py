@@ -63,3 +63,18 @@ class ManualProductIn(Strict):
     category: Category = "other"
     ingredients_text: str = Field(default="", max_length=6000)
     source: Literal["manual", "label_scan"] = "manual"
+
+
+class SearchOut(Out):
+    status: Literal["ok", "unavailable"]
+    message: str | None = None
+    results: list[ProductOut]
+
+
+class LabelScanOut(Out):
+    """A preview for the user to check. Nothing is saved yet."""
+
+    extracted_text: str
+    ingredients: list[IngredientOut]
+    provider: str
+    is_sample: bool

@@ -10,6 +10,7 @@ import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
 import Onboarding from './pages/Onboarding.jsx';
 import Routine from './pages/Routine.jsx';
+import Shelf from './pages/Shelf.jsx';
 import Signup from './pages/Signup.jsx';
 
 /** Hold routing until we know whether the saved session is still valid. */
@@ -54,6 +55,7 @@ export default function App() {
                 <Route path="/dashboard" element={<Dashboard />} />
                 <Route path="/check-in" element={<CheckIn />} />
                 <Route path="/routine" element={<Routine />} />
+                <Route path="/shelf" element={<Shelf />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

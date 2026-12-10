@@ -42,7 +42,10 @@ def get_routine(day: date, user: CurrentUser, db: DbSession):
 def set_routine(day: date, body: RoutineIn, user: CurrentUser, db: DbSession):
     check_log_date(day, user)
     on_shelf = set(db.scalars(select(UserProduct.product_id).where(UserProduct.user_id == user.id)))
-    if not set(body.am + body.pm) <= on_shelf:
+    already_logged = set(db.scalars(
+        select(RoutineEvent.product_id).where(RoutineEvent.user_id == user.id, RoutineEvent.local_date == day)
+    ))
+    if not set(body.am + body.pm) <= on_shelf | already_logged:
         raise ApiError(404, "product_not_on_shelf", "Add the product to your shelf first.")
 
     db.execute(

@@ -16,7 +16,9 @@ FUZZY_MIN_SIMILARITY = 0.83
 MAX_NAME_LENGTH = 100
 MAX_ITEMS = 120
 
-_HEADER = re.compile(r"^\s*(?:ingredients?|inci|composition|ingr[ée]dients?)\s*[:\-]\s*", re.I)
+# Real labels often carry marketing text before the header, so cut everything up to it.
+_HEADER = re.compile(r"^.*?\b(?:ingredients?|ingr[ée]dients?|inci|composition)\s*[:\-]\s*", re.I | re.S)
+_BATCH_CODE = re.compile(r"\(?\s*code\s+f\.?i\.?l\.?[^)]*\)?", re.I)
 _MAY_CONTAIN = re.compile(r"\[?\s*(?:may contain|\+/-)\s*:?", re.I)
 _PERCENT = re.compile(r"\(?\s*[<>≤≥]?\s*\d+(?:[.,]\d+)?\s*%\s*\)?")
 _PARENS = re.compile(r"[(\[]([^()\[\]]*)[)\]]")
@@ -38,7 +40,8 @@ def clean(text: str) -> str:
 
 def split_label(text: str) -> list[str]:
     """Split on separators, but not inside brackets or between digits (e.g. 1,2-hexanediol)."""
-    text = _HEADER.sub("", text.strip())
+    text = _HEADER.sub("", text.strip(), count=1)
+    text = _BATCH_CODE.sub(" ", text)
     text = _MAY_CONTAIN.sub(",", text)
     text = _SEPARATORS.sub(",", text)
     # Labels wrap mid-name; treat newlines as separators only when there are no commas.

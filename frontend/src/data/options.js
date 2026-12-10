@@ -62,3 +62,17 @@ export const CATEGORIES = list([
 ]);
 
 export const labelFor = (options, value) => options.find((o) => o.value === value)?.label ?? value;
+
+// Ingredient classes worth showing as badges; the rest (solvents, thickeners…) stay quiet.
+export const CLASS_LABELS = {
+  aha: 'AHA', bha: 'BHA', pha: 'PHA', retinoid: 'Retinoid', vitamin_c: 'Vitamin C',
+  vitamin_c_derivative: 'Vitamin C derivative', niacinamide: 'Niacinamide', benzoyl_peroxide: 'Benzoyl peroxide',
+  azelaic_acid: 'Azelaic acid', sulfur: 'Sulfur', ceramide: 'Ceramide', humectant: 'Hydrator',
+  soothing: 'Soothing', peptide: 'Peptide', antioxidant: 'Antioxidant', brightening: 'Brightening',
+  fragrance: 'Fragrance', fragrance_allergen: 'Fragrance allergen', essential_oil: 'Essential oil',
+  drying_alcohol: 'Drying alcohol', comedogenic: 'May clog pores', sulfate: 'Sulfate', paraben: 'Paraben',
+  silicone: 'Silicone', sunscreen_filter: 'UV filter', exfoliant: 'Exfoliant',
+};
+export const CAUTION_CLASSES = ['fragrance', 'fragrance_allergen', 'essential_oil', 'drying_alcohol', 'comedogenic'];
+export const PAO_MONTHS = [3, 6, 9, 12, 18, 24, 36];
+export const PATCH_TEST_DAYS = 7;

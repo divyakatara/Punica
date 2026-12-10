@@ -82,5 +82,10 @@ def test_duplicates_junk_and_empty_input():
     assert names("a" * 400) == []
 
 
+def test_marketing_text_before_the_header_and_batch_codes_are_dropped():
+    text = "| SANS PARFUM | 2051506 66 - INGREDIENTS: AQUA/WATER, GLYCERIN. (Code F.I.L. D213768/2)"
+    assert names(text) == ["water", "glycerin"]
+
+
 def test_may_contain_section_is_still_read():
     assert "titanium dioxide" in names("Glycerin [may contain: CI 77891]")

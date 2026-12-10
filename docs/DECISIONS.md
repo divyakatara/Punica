@@ -23,3 +23,8 @@ Choices made during the unattended build, with reasons.
 | 17 | Saving a check-in with no environment chips stores "none" (`[]`). Food, mood, digestion, exercise and alcohol stay "not logged" if untouched. | The environment list is a "tick what happened" checklist; without this, the engine would only ever see the days something happened. |
 | 18 | Onboarding gained an optional allergies step. | The shelf flags allergies, so there must be a place to enter them. |
 | 19 | Sunscreen is listed only in the morning routine; all other active products appear in both. | The data model has no per-product slot preference. |
+| 20 | The Anthropic provider uses the official SDK with `claude-opus-5-5` (override with `ANTHROPIC_MODEL`) and server-side refusal fallbacks. | A skin question that trips a safety classifier by mistake should still get an answer. Remove the `fallbacks` argument to turn this off. |
+| 21 | The Gemini provider calls the REST `generateContent` endpoint with `gemini-3.8-flash` (override with `GEMINI_MODEL`). | One small `httpx` call needs no extra dependency. Neither real provider has been run against a live key. |
+| 22 | The label parser drops everything before "INGREDIENTS:" and "(Code F.I.L. …)" batch codes. | OCR and database text often include marketing copy that would otherwise become fake ingredients. |
+| 23 | Removing a product from the shelf keeps its past routine logs. | Deleting history would silently change what the trigger engine learns from. |
+| 24 | A scanned label only fills an editable text box; nothing is saved until the user confirms. Sample text from the mock provider is marked as not being their label. | OCR errors, and demo text, must not enter someone's data unnoticed. |

@@ -3,6 +3,7 @@ import { api } from '../api/client.js';
 import ConflictList from '../components/ConflictList.jsx';
 import DateStrip from '../components/DateStrip.jsx';
 import PageHeader from '../components/layout/PageHeader.jsx';
+import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
 import { EmptyState, ErrorState, Skeleton } from '../components/ui/Feedback.jsx';
 import { useToast } from '../components/ui/Toast.jsx';
@@ -78,6 +79,7 @@ export default function Routine() {
             <EmptyState icon="🫙" title="Your shelf is empty">
               Add the products you use and they will appear here for morning and evening.
             </EmptyState>
+            <p style={{ textAlign: 'center' }}><Button to="/shelf">Add products</Button></p>
           </Card>
         ) : (
           <>
