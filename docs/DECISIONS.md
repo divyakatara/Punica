@@ -19,3 +19,7 @@ Choices made during the unattended build, with reasons.
 | 13 | Fuzzy matching needs 8+ characters, the same first letter and the same digits, with Levenshtein similarity ≥ 0.83. | Prevents merging different substances (e.g. ceteareth-20 vs -12). |
 | 14 | `compatibility_rules.json` was rewritten as class-level rules. The legacy "safe pair" list was dropped; BPO + retinoid is "medium"; vitamin C + niacinamide is no longer flagged. | Follows the brief; the legacy name-pair file could not match AHA/BHA classes. The original is still in the old folder and in git history (Phase 1). |
 | 15 | Conflicts are only flagged between two different products, softened one level if one is rinse-off. | A single formula combining actives is deliberate. |
+| 16 | Shelf routes are `/shelf`; product creation and search stay under `/products`. | Clear split between the shared catalogue and a user's own shelf. |
+| 17 | Saving a check-in with no environment chips stores "none" (`[]`). Food, mood, digestion, exercise and alcohol stay "not logged" if untouched. | The environment list is a "tick what happened" checklist; without this, the engine would only ever see the days something happened. |
+| 18 | Onboarding gained an optional allergies step. | The shelf flags allergies, so there must be a place to enter them. |
+| 19 | Sunscreen is listed only in the morning routine; all other active products appear in both. | The data model has no per-product slot preference. |

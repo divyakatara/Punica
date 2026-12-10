@@ -51,87 +51,13 @@
   gap: 1rem;
 }
 
-.field-group {
-  display: grid;
-  gap: 0.45rem;
-  color: var(--bark);
-  font-weight: 700;
-}
-
-.field-group input,
-.password-field {
-  width: 100%;
-  min-height: 3.15rem;
-  border: 2px solid var(--hibiscus-pale);
-  border-radius: var(--radius-md);
-  background: var(--petal);
-  color: var(--bark);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  outline: none;
-  transition: border-color 0.18s ease, background 0.18s ease;
-}
-
-.field-group input {
-  padding: 0.85rem 1rem;
-}
-
-.field-group input:focus,
-.password-field:focus-within {
-  border-color: var(--hibiscus-light);
-  background: #fff;
-}
-
-.field-group input::placeholder {
-  color: var(--bark-light);
-}
-
-.field-group small {
-  color: var(--hibiscus-deep);
-  font-weight: 700;
-}
-
-.field-group .field-error,
-.password-field.field-error {
-  border-color: var(--hibiscus);
-  background: #fff8f9;
-}
-
-.password-field {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  overflow: hidden;
-}
-
-.password-field input {
-  min-height: auto;
-  border: 0;
-  background: transparent;
-}
-
-.password-field input:focus {
-  background: transparent;
-}
-
-.password-field button {
-  height: 100%;
-  border: 0;
-  padding: 0 1rem;
-  color: var(--hibiscus-deep);
-  background: transparent;
-  font-weight: 800;
-}
-
 .auth-submit {
   margin-top: 0.35rem;
-  width: 100%;
 }
 
-.auth-submit:disabled {
-  opacity: 0.7;
-  cursor: progress;
-  transform: none;
+.password-toggle {
+  justify-self: end;
+  margin-top: -0.6rem;
 }
 
 .auth-switch {

@@ -1,8 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import AppFooter from '../components/AppFooter.jsx';
-import AppNavbar from '../components/AppNavbar.jsx';
-import '../styles/marketing.css';
+import AppNavbar from '../components/layout/AppNavbar.jsx';
 
 const features = [
   {

@@ -1,52 +1,65 @@
 import React from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
-import { AppProvider, useApp } from './context/AppContext.jsx';
+import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import AppShell from './components/layout/AppShell.jsx';
+import { ErrorState, Skeleton } from './components/ui/Feedback.jsx';
+import { ToastProvider } from './components/ui/Toast.jsx';
+import { AuthProvider, useAuth } from './context/AuthContext.jsx';
+import CheckIn from './pages/CheckIn.jsx';
+import Dashboard from './pages/Dashboard.jsx';
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
-import Signup from './pages/Signup.jsx';
 import Onboarding from './pages/Onboarding.jsx';
-import Dashboard  from './pages/Dashboard.jsx';
+import Routine from './pages/Routine.jsx';
+import Signup from './pages/Signup.jsx';
 
-function RequireAuth({ children }) {
-  const { isAuthenticated } = useApp();
-  return isAuthenticated ? children : <Navigate to="/login" replace />;
+/** Hold routing until we know whether the saved session is still valid. */
+function SessionGate() {
+  const { status, retry } = useAuth();
+  if (status === 'loading') return <div className="app-main"><Skeleton label="Opening Punica" /></div>;
+  if (status === 'offline') {
+    return <ErrorState error={new Error("Can't reach Punica's server.")} onRetry={retry} />;
+  }
+  return <Outlet />;
 }
 
-function RequireOnboarding({ children }) {
-  const { isAuthenticated, isOnboarded } = useApp();
+const homeFor = (user) => (user.onboarded ? '/dashboard' : '/onboarding');
 
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-  return isOnboarded ? <Navigate to="/dashboard" replace /> : children;
+function PublicOnly() {
+  const { user } = useAuth();
+  return user ? <Navigate to={homeFor(user)} replace /> : <Outlet />;
 }
 
-function DashboardRoute() {
-  const { isAuthenticated, isOnboarded } = useApp();
-
-  if (!isAuthenticated) return <Navigate to="/login" replace />;
-  if (!isOnboarded) return <Navigate to="/onboarding" replace />;
-  return <Dashboard />;
+function RequireUser({ onboarded }) {
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return user.onboarded === onboarded ? <Outlet /> : <Navigate to={homeFor(user)} replace />;
 }
 
-function App() {
+export default function App() {
   return (
-    <AppProvider>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route
-          path="/onboarding"
-          element={(
-            <RequireOnboarding>
-              <Onboarding />
-            </RequireOnboarding>
-          )}
-        />
-        <Route path="/dashboard" element={<DashboardRoute />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </AppProvider>
+    <AuthProvider>
+      <ToastProvider>
+        <Routes>
+          <Route element={<SessionGate />}>
+            <Route path="/" element={<Landing />} />
+            <Route element={<PublicOnly />}>
+              <Route path="/login" element={<Login />} />
+              <Route path="/signup" element={<Signup />} />
+            </Route>
+            <Route element={<RequireUser onboarded={false} />}>
+              <Route path="/onboarding" element={<Onboarding />} />
+            </Route>
+            <Route element={<RequireUser onboarded />}>
+              <Route element={<AppShell />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/check-in" element={<CheckIn />} />
+                <Route path="/routine" element={<Routine />} />
+              </Route>
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </ToastProvider>
+    </AuthProvider>
   );
 }
-
-export default App;

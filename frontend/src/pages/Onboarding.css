@@ -61,21 +61,6 @@
   width: 100%;
   max-width: 520px;
   box-shadow: var(--shadow-soft), 0 0 0 1px rgba(232, 67, 106, 0.07);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-.ob-card--enter {
-  opacity: 1;
-  transform: translateY(0);
-  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
-.ob-card--exit {
-  opacity: 0;
-  transform: translateY(-12px);
-}
-
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(20px); }
-  to   { opacity: 1; transform: translateY(0);    }
 }
 
 /* ── Typography ── */
@@ -84,7 +69,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--hibiscus);
+  color: var(--hibiscus-deep);
   margin-bottom: 1rem;
 }
 .ob-question {
@@ -203,31 +188,10 @@
   transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
   box-shadow: 0 4px 16px rgba(232, 67, 106, 0.35);
 }
-.ob-cta:hover:not(.ob-cta--disabled) {
+.ob-cta:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 6px 22px rgba(232, 67, 106, 0.45);
 }
-.ob-cta--disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* ── Watermark ── */
-.ob-watermark {
-  position: fixed;
-  bottom: 1.5rem;
-  right: 2rem;
-  font-size: 2.5rem;
-  opacity: 0.12;
-  pointer-events: none;
-  user-select: none;
-  animation: float 4s ease-in-out infinite;
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0);    }
-  50%       { transform: translateY(-8px); }
-}
-
 /* ── Responsive ── */
 @media (max-width: 480px) {
   .ob-card { padding: 2rem 1.5rem; }

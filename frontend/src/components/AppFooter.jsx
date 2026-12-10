@@ -1,15 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import '../styles/marketing.css';
+import { DisclaimerNote } from './ui/Feedback.jsx';
 
 export default function AppFooter() {
   return (
     <footer className="site-footer">
       <div>
         <Link className="footer-brand" to="/">Punica</Link>
-        <p>Skincare routines, daily patterns, and gentle consistency in one soft place.</p>
+        <p>Routines, daily notes and your own skin patterns in one soft place.</p>
       </div>
-      <span>Made for calm, consistent skin care.</span>
+      <DisclaimerNote className="site-footer__note" />
     </footer>
   );
 }
