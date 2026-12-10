@@ -1,0 +1,235 @@
+/* =============================================
+   ONBOARDING PAGE STYLES
+   ============================================= */
+
+.ob-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 1rem;
+}
+
+/* ── Decorative blobs ── */
+.ob-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.ob-blob--1 {
+  width: 480px;
+  height: 480px;
+  background: var(--hibiscus-light);
+  top: -120px;
+  right: -100px;
+}
+.ob-blob--2 {
+  width: 360px;
+  height: 360px;
+  background: var(--gold);
+  bottom: -80px;
+  left: -80px;
+}
+
+/* ── Progress bar ── */
+.ob-progress-wrap {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--hibiscus-pale);
+  z-index: 10;
+}
+.ob-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--hibiscus), var(--hibiscus-light));
+  border-radius: 0 4px 4px 0;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Card ── */
+.ob-card {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.5rem 2.5rem;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: var(--shadow-soft), 0 0 0 1px rgba(232, 67, 106, 0.07);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.ob-card--enter {
+  opacity: 1;
+  transform: translateY(0);
+  animation: slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ob-card--exit {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Typography ── */
+.ob-step-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hibiscus);
+  margin-bottom: 1rem;
+}
+.ob-question {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1.2;
+  color: var(--bark);
+  margin-bottom: 0.5rem;
+}
+.ob-subtitle {
+  font-size: 0.95rem;
+  color: var(--bark-mid);
+  margin-bottom: 2rem;
+}
+
+/* ── Text input ── */
+.ob-text-input {
+  width: 100%;
+  padding: 0.9rem 1.2rem;
+  border: 2px solid var(--hibiscus-pale);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--bark);
+  background: var(--petal);
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 1.5rem;
+}
+.ob-text-input:focus {
+  border-color: var(--hibiscus-light);
+}
+.ob-text-input::placeholder {
+  color: var(--bark-light);
+}
+
+/* ── Options grid ── */
+.ob-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+.ob-options--grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+/* ── Option button ── */
+.ob-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border: 2px solid var(--hibiscus-pale);
+  border-radius: var(--radius-md);
+  background: var(--petal);
+  font-size: 0.95rem;
+  color: var(--bark);
+  font-weight: 500;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  text-align: left;
+}
+.ob-option:hover {
+  border-color: var(--hibiscus-light);
+  transform: translateY(-1px);
+}
+.ob-option--selected {
+  border-color: var(--hibiscus);
+  background: var(--hibiscus-pale);
+  color: var(--hibiscus-deep);
+}
+.ob-option-emoji {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+.ob-option-label {
+  font-weight: 500;
+}
+
+/* ── Nav row (Back + Continue) ── */
+.ob-nav-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+.ob-back {
+  padding: 1rem 1.25rem;
+  background: transparent;
+  color: var(--bark-mid);
+  border: 2px solid var(--hibiscus-pale);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.ob-back:hover {
+  background: var(--petal);
+  border-color: var(--hibiscus-light);
+}
+
+/* ── CTA button ── */
+.ob-cta {
+  flex: 1;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--hibiscus), var(--hibiscus-deep));
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(232, 67, 106, 0.35);
+}
+.ob-cta:hover:not(.ob-cta--disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(232, 67, 106, 0.45);
+}
+.ob-cta--disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Watermark ── */
+.ob-watermark {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 2rem;
+  font-size: 2.5rem;
+  opacity: 0.12;
+  pointer-events: none;
+  user-select: none;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0);    }
+  50%       { transform: translateY(-8px); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .ob-card { padding: 2rem 1.5rem; }
+  .ob-options--grid { grid-template-columns: 1fr; }
+}

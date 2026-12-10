@@ -1,0 +1,68 @@
+/* =============================================
+   SKINCARE ASSISTANT — GLOBAL STYLES
+   Theme: Hibiscus Bloom 🌺
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root {
+  /* — Hibiscus Palette — */
+  --hibiscus:        #E8436A;
+  --hibiscus-light:  #F7899E;
+  --hibiscus-pale:   #FDE8ED;
+  --hibiscus-deep:   #B5254A;
+
+  /* — Neutrals — */
+  --cream:           #FDF8F5;
+  --petal:           #FFF0F3;
+  --bark:            #3D2B2B;
+  --bark-mid:        #7A5555;
+  --bark-light:      #C4A4A4;
+
+  /* — Accents — */
+  --gold:            #D4A853;
+  --leaf:            #5E8A5E;
+
+  /* — UI — */
+  --radius-sm:       8px;
+  --radius-md:       14px;
+  --radius-lg:       24px;
+  --shadow-soft:     0 4px 20px rgba(232, 67, 106, 0.10);
+  --shadow-card:     0 2px 12px rgba(61, 43, 43, 0.08);
+
+  /* — Typography — */
+  --font-display:    'DM Serif Display', Georgia, serif;
+  --font-body:       'DM Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--cream);
+  color: var(--bark);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  color: var(--bark);
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
