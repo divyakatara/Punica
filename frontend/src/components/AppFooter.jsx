@@ -6,7 +6,7 @@ export default function AppFooter() {
   return (
     <footer className="site-footer">
       <div>
-        <Link className="footer-brand" to="/">GlowGuide</Link>
+        <Link className="footer-brand" to="/">Punica</Link>
         <p>Skincare routines, daily patterns, and gentle consistency in one soft place.</p>
       </div>
       <span>Made for calm, consistent skin care.</span>

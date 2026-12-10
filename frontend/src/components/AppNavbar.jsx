@@ -15,8 +15,8 @@ export default function AppNavbar() {
   return (
     <header className="site-nav">
       <Link className="brand-mark" to="/">
-        <span className="brand-icon" aria-hidden="true">G</span>
-        <span>GlowGuide</span>
+        <span className="brand-icon" aria-hidden="true">P</span>
+        <span>Punica</span>
       </Link>
 
       <nav className="nav-links" aria-label="Primary navigation">

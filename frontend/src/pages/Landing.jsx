@@ -15,7 +15,7 @@ const features = [
   },
   {
     title: 'Ingredient awareness',
-    text: 'Prepare for conflict checks between products as your cabinet grows.',
+    text: 'Gentle heads-ups when two products on your shelf do not get along.',
   },
 ];
 
@@ -27,10 +27,10 @@ export default function Landing() {
       <main>
         <section className="hero-section">
           <div className="hero-copy">
-            <p className="eyebrow">AI-powered skincare assistant</p>
-            <h1>GlowGuide</h1>
+            <p className="eyebrow">Your personal skin pattern finder</p>
+            <h1>Punica</h1>
             <p className="hero-text">
-              A gentle daily companion for routines, skin notes, habit patterns, and future AI skincare insights.
+              Log your routine and your days. Punica looks through your own history for the ingredients and habits that tend to show up before your skin flares.
             </p>
             <div className="hero-actions">
               <Link className="primary-button" to="/signup">Create my routine</Link>
@@ -38,10 +38,10 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="phone-preview" aria-label="GlowGuide app preview">
+          <div className="phone-preview" aria-label="What a day in Punica looks like">
             <div className="phone-top">
               <span>Today</span>
-              <strong>78%</strong>
+              <strong>Example</strong>
             </div>
             <div className="routine-card">
               <span className="mini-label">Morning ritual</span>
@@ -53,13 +53,13 @@ export default function Landing() {
               </div>
             </div>
             <div className="insight-card">
-              <span>Soft insight</span>
-              <p>Your glow streak improves when sleep and hydration are logged together.</p>
+              <span>How insights work</span>
+              <p>After about two weeks of logging, Punica starts comparing the days before flare-ups with your calmer days.</p>
             </div>
           </div>
         </section>
 
-        <section className="features-section" aria-label="GlowGuide features">
+        <section className="features-section" aria-label="Punica features">
           {features.map(feature => (
             <article className="feature-card" key={feature.title}>
               <span className="feature-dot" />

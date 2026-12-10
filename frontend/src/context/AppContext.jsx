@@ -10,7 +10,7 @@ export function AppProvider({ children }) {
   const [streak, setStreak]   = useState(0);
 
   function login({ email }) {
-    setUser({ email, name: email.split('@')[0] || 'GlowGuide User' });
+    setUser({ email, name: email.split('@')[0] || 'Punica User' });
     setIsOnboarded(true);
   }
 

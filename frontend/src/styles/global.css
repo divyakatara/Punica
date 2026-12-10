@@ -1,12 +1,12 @@
 /* =============================================
-   SKINCARE ASSISTANT — GLOBAL STYLES
-   Theme: Hibiscus Bloom 🌺
+   PUNICA — GLOBAL STYLES
+   Theme: Pomegranate
    ============================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
 
 :root {
-  /* — Hibiscus Palette — */
+  /* — Pomegranate palette (token names kept from the first build) — */
   --hibiscus:        #E8436A;
   --hibiscus-light:  #F7899E;
   --hibiscus-pale:   #FDE8ED;

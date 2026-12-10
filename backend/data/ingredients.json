@@ -1,0 +1,164 @@
+{
+  "ingredients": [
+    {
+      "name": "niacinamide",
+      "category": "good",
+      "helps_with": ["acne", "pigmentation", "pores", "oiliness"],
+      "suits_skin_types": ["oily", "combination", "sensitive"],
+      "avoid_for": [],
+      "description": "Reduces inflammation, minimizes pores, and evens skin tone."
+    },
+    {
+      "name": "hyaluronic acid",
+      "category": "good",
+      "helps_with": ["dryness", "dehydration"],
+      "suits_skin_types": ["dry", "combination", "sensitive", "oily"],
+      "avoid_for": [],
+      "description": "Deeply hydrates skin by attracting moisture."
+    },
+    {
+      "name": "retinol",
+      "category": "good",
+      "helps_with": ["aging", "acne", "pigmentation"],
+      "suits_skin_types": ["oily", "combination", "dry"],
+      "avoid_for": ["sensitive"],
+      "description": "Speeds up cell turnover. Avoid if sensitive. Use at night only."
+    },
+    {
+      "name": "vitamin c",
+      "category": "good",
+      "helps_with": ["pigmentation", "dullness", "aging"],
+      "suits_skin_types": ["oily", "combination", "dry"],
+      "avoid_for": ["sensitive"],
+      "description": "Brightens skin and boosts collagen. Use in the morning."
+    },
+    {
+      "name": "salicylic acid",
+      "category": "good",
+      "helps_with": ["acne", "oiliness", "blackheads"],
+      "suits_skin_types": ["oily", "combination"],
+      "avoid_for": ["dry", "sensitive"],
+      "description": "Exfoliates inside pores. Great for acne-prone skin."
+    },
+    {
+      "name": "glycolic acid",
+      "category": "good",
+      "helps_with": ["dullness", "pigmentation", "aging"],
+      "suits_skin_types": ["oily", "combination"],
+      "avoid_for": ["sensitive", "dry"],
+      "description": "AHA exfoliant that removes dead skin cells."
+    },
+    {
+      "name": "ceramides",
+      "category": "good",
+      "helps_with": ["dryness", "sensitivity", "barrier repair"],
+      "suits_skin_types": ["dry", "sensitive", "combination"],
+      "avoid_for": [],
+      "description": "Strengthens skin barrier and locks in moisture."
+    },
+    {
+      "name": "benzoyl peroxide",
+      "category": "good",
+      "helps_with": ["acne"],
+      "suits_skin_types": ["oily", "combination"],
+      "avoid_for": ["sensitive", "dry"],
+      "description": "Kills acne-causing bacteria. Can be drying."
+    },
+    {
+      "name": "zinc oxide",
+      "category": "good",
+      "helps_with": ["sun protection", "sensitivity", "acne"],
+      "suits_skin_types": ["sensitive", "oily", "combination", "dry"],
+      "avoid_for": [],
+      "description": "Physical sunscreen ingredient. Safe for all skin types."
+    },
+    {
+      "name": "aloe vera",
+      "category": "good",
+      "helps_with": ["sensitivity", "redness", "dryness"],
+      "suits_skin_types": ["sensitive", "dry", "combination"],
+      "avoid_for": [],
+      "description": "Soothing and hydrating. Great for calm skin."
+    },
+    {
+      "name": "alcohol denat",
+      "category": "bad",
+      "helps_with": [],
+      "suits_skin_types": [],
+      "avoid_for": ["sensitive", "dry", "combination", "oily"],
+      "description": "Drying alcohol that strips the skin barrier. Avoid."
+    },
+    {
+      "name": "fragrance",
+      "category": "bad",
+      "helps_with": [],
+      "suits_skin_types": [],
+      "avoid_for": ["sensitive", "dry"],
+      "description": "Common irritant. Avoid if you have sensitive or reactive skin."
+    },
+    {
+      "name": "parabens",
+      "category": "bad",
+      "helps_with": [],
+      "suits_skin_types": [],
+      "avoid_for": ["sensitive"],
+      "description": "Preservatives that may cause irritation in sensitive skin."
+    },
+    {
+      "name": "sodium lauryl sulfate",
+      "category": "bad",
+      "helps_with": [],
+      "suits_skin_types": [],
+      "avoid_for": ["sensitive", "dry"],
+      "description": "Harsh surfactant that strips skin of natural oils."
+    },
+    {
+      "name": "mineral oil",
+      "category": "neutral",
+      "helps_with": ["dryness"],
+      "suits_skin_types": ["dry"],
+      "avoid_for": ["oily", "combination"],
+      "description": "Occlusive moisturizer. Can clog pores for oily skin."
+    },
+    {
+      "name": "glycerin",
+      "category": "good",
+      "helps_with": ["dryness", "dehydration"],
+      "suits_skin_types": ["dry", "sensitive", "combination", "oily"],
+      "avoid_for": [],
+      "description": "Humectant that draws moisture into the skin."
+    },
+    {
+      "name": "lactic acid",
+      "category": "good",
+      "helps_with": ["dryness", "dullness", "pigmentation"],
+      "suits_skin_types": ["dry", "combination"],
+      "avoid_for": ["sensitive"],
+      "description": "Gentle AHA exfoliant. Also hydrates while exfoliating."
+    },
+    {
+      "name": "kojic acid",
+      "category": "neutral",
+      "helps_with": ["pigmentation"],
+      "suits_skin_types": ["oily", "combination"],
+      "avoid_for": ["sensitive"],
+      "description": "Helps with dark spots but can irritate sensitive skin."
+    },
+    {
+      "name": "peptides",
+      "category": "good",
+      "helps_with": ["aging", "barrier repair"],
+      "suits_skin_types": ["dry", "combination", "sensitive"],
+      "avoid_for": [],
+      "description": "Signals skin to produce more collagen. Anti-aging."
+    },
+    {
+      "name": "tea tree oil",
+      "category": "neutral",
+      "helps_with": ["acne"],
+      "suits_skin_types": ["oily", "combination"],
+      "avoid_for": ["sensitive", "dry"],
+      "description": "Natural antibacterial. Use diluted only — can irritate."
+    }
+  ]
+}

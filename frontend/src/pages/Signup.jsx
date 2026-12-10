@@ -57,8 +57,8 @@ export default function Signup() {
 
         <section className="auth-card" aria-labelledby="signup-title">
           <p className="eyebrow">Create your profile</p>
-          <h1 id="signup-title">Sign up for GlowGuide</h1>
-          <p className="auth-copy">Mock auth for now. Your signup takes you straight into onboarding.</p>
+          <h1 id="signup-title">Sign up for Punica</h1>
+          <p className="auth-copy">A few gentle questions, then your own skin journal.</p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             <label className="field-group">

@@ -45,7 +45,7 @@ export default function Login() {
       <main className="auth-shell">
         <section className="auth-card" aria-labelledby="login-title">
           <p className="eyebrow">Welcome back</p>
-          <h1 id="login-title">Log in to GlowGuide</h1>
+          <h1 id="login-title">Log in to Punica</h1>
           <p className="auth-copy">Continue tracking your routine, streaks, and skin patterns.</p>
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
@@ -86,7 +86,7 @@ export default function Login() {
           </form>
 
           <p className="auth-switch">
-            New to GlowGuide? <Link to="/signup">Create an account</Link>
+            New to Punica? <Link to="/signup">Create an account</Link>
           </p>
         </section>
       </main>

@@ -1,0 +1,22 @@
+{
+  "niacinamide": {
+    "summary": "Supports barrier function and helps with oil balance and tone.",
+    "suitable_for": ["oily", "dry", "combination", "sensitive"],
+    "warnings": ["Can cause temporary flushing in high concentrations."]
+  },
+  "retinol": {
+    "summary": "Improves texture and signs of aging by increasing cell turnover.",
+    "suitable_for": ["oily", "dry", "combination"],
+    "warnings": ["May irritate sensitive skin.", "Use sunscreen during daytime."]
+  },
+  "salicylic acid": {
+    "summary": "Oil-soluble exfoliant useful for clogged pores and acne.",
+    "suitable_for": ["oily", "combination"],
+    "warnings": ["May dry out skin if overused."]
+  },
+  "vitamin c": {
+    "summary": "Antioxidant that helps brighten skin tone and support collagen.",
+    "suitable_for": ["oily", "dry", "combination", "sensitive"],
+    "warnings": ["Can sting sensitive skin in low pH formulas."]
+  }
+}
