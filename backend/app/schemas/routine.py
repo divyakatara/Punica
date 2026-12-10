@@ -12,7 +12,19 @@ class RoutineIn(Strict):
     pm: list[int] = Field(default_factory=list, max_length=30)
 
 
+class ConflictOut(Out):
+    rule_id: str
+    severity: str
+    title: str
+    explanation: str
+    suggestion: str
+    slot: str
+    product_ids: list[int]
+    product_names: list[str]
+
+
 class RoutineOut(Out):
     local_date: dt.date
     am: list[int]
     pm: list[int]
+    conflicts: list[ConflictOut] = []

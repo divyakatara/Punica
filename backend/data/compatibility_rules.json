@@ -1,109 +1,59 @@
 {
-  "compatibility_rules": [
-    {
-      "ingredient_1": "retinol",
-      "ingredient_2": "glycolic acid",
-      "conflict_type": "conflict",
-      "severity": "high",
-      "explanation": "Retinol and AHAs like Glycolic Acid together cause over-exfoliation and severe irritation. Never use together."
-    },
-    {
-      "ingredient_1": "retinol",
-      "ingredient_2": "lactic acid",
-      "conflict_type": "conflict",
-      "severity": "high",
-      "explanation": "Retinol + Lactic Acid (AHA) is too harsh. Causes peeling and sensitivity."
-    },
-    {
-      "ingredient_1": "retinol",
-      "ingredient_2": "salicylic acid",
-      "conflict_type": "conflict",
-      "severity": "medium",
-      "explanation": "Both are strong actives. Using together can cause dryness and irritation. Alternate nights instead."
-    },
-    {
-      "ingredient_1": "vitamin c",
-      "ingredient_2": "retinol",
-      "conflict_type": "timing",
-      "severity": "medium",
-      "explanation": "Vitamin C is best in the morning, Retinol at night. Using at the same time reduces effectiveness of both."
-    },
-    {
-      "ingredient_1": "vitamin c",
-      "ingredient_2": "niacinamide",
-      "conflict_type": "timing",
-      "severity": "low",
-      "explanation": "Older studies suggested these cancel each other out, but modern research says it is generally fine. Layer carefully."
-    },
-    {
-      "ingredient_1": "benzoyl peroxide",
-      "ingredient_2": "retinol",
-      "conflict_type": "conflict",
-      "severity": "high",
-      "explanation": "Benzoyl Peroxide oxidizes Retinol, making it completely ineffective. Never use together."
-    },
-    {
-      "ingredient_1": "benzoyl peroxide",
-      "ingredient_2": "vitamin c",
-      "conflict_type": "conflict",
-      "severity": "high",
-      "explanation": "Benzoyl Peroxide oxidizes Vitamin C and deactivates it. Use at separate times."
-    },
-    {
-      "ingredient_1": "salicylic acid",
-      "ingredient_2": "glycolic acid",
-      "conflict_type": "conflict",
-      "severity": "medium",
-      "explanation": "Two exfoliants together (BHA + AHA) cause over-exfoliation. Alternate days instead."
-    },
-    {
-      "ingredient_1": "niacinamide",
-      "ingredient_2": "hyaluronic acid",
-      "conflict_type": "safe",
-      "severity": "none",
-      "explanation": "Great combination! Niacinamide + Hyaluronic Acid hydrate and calm skin together perfectly."
-    },
-    {
-      "ingredient_1": "ceramides",
-      "ingredient_2": "hyaluronic acid",
-      "conflict_type": "safe",
-      "severity": "none",
-      "explanation": "Excellent pairing. Hyaluronic Acid draws moisture in, Ceramides lock it in."
-    },
-    {
-      "ingredient_1": "niacinamide",
-      "ingredient_2": "salicylic acid",
-      "conflict_type": "safe",
-      "severity": "none",
-      "explanation": "Great combo for acne-prone skin. Niacinamide soothes while Salicylic Acid clears pores."
-    },
-    {
-      "ingredient_1": "retinol",
-      "ingredient_2": "hyaluronic acid",
-      "conflict_type": "safe",
-      "severity": "none",
-      "explanation": "Smart pairing. Hyaluronic Acid counteracts the dryness caused by Retinol."
-    },
-    {
-      "ingredient_1": "vitamin c",
-      "ingredient_2": "hyaluronic acid",
-      "conflict_type": "safe",
-      "severity": "none",
-      "explanation": "Perfect morning duo. Vitamin C brightens, Hyaluronic Acid hydrates."
-    },
-    {
-      "ingredient_1": "kojic acid",
-      "ingredient_2": "vitamin c",
-      "conflict_type": "safe",
-      "severity": "none",
-      "explanation": "Both target pigmentation and work well together for brightening."
-    },
-    {
-      "ingredient_1": "glycolic acid",
-      "ingredient_2": "vitamin c",
-      "conflict_type": "conflict",
-      "severity": "medium",
-      "explanation": "Both are acidic actives. Layering can cause irritation and pH interference. Use at different times."
-    }
+  "_comment": "Pairs are checked between two different products used in the same slot. 'a' and 'b' name an ingredient class. severity: high | medium | caution.",
+  "pair_rules": [
+    {"id": "retinoid_aha", "a": "retinoid", "b": "aha", "severity": "high",
+     "title": "Retinoid + AHA",
+     "explanation": "Both speed up skin turnover. Layered together they often cause peeling, stinging and a stressed barrier.",
+     "suggestion": "Use them on alternate nights."},
+    {"id": "retinoid_bha", "a": "retinoid", "b": "bha", "severity": "medium",
+     "title": "Retinoid + BHA",
+     "explanation": "Two strong actives in one routine can add up to dryness and irritation.",
+     "suggestion": "Alternate nights, or keep the BHA for the morning."},
+    {"id": "retinoid_pha", "a": "retinoid", "b": "pha", "severity": "caution",
+     "title": "Retinoid + PHA",
+     "explanation": "PHAs are gentle, but any exfoliant can make a retinoid feel stronger.",
+     "suggestion": "Fine for some skin; separate them if you feel stinging."},
+    {"id": "retinoid_bpo", "a": "retinoid", "b": "benzoyl_peroxide", "severity": "medium",
+     "title": "Retinoid + benzoyl peroxide",
+     "explanation": "Benzoyl peroxide can break down some retinoids and the pair can be very drying.",
+     "suggestion": "Benzoyl peroxide in the morning, retinoid at night, unless your prescription says otherwise."},
+    {"id": "bpo_vitc", "a": "benzoyl_peroxide", "b": "vitamin_c", "severity": "medium",
+     "title": "Benzoyl peroxide + vitamin C",
+     "explanation": "Benzoyl peroxide oxidises vitamin C, so you lose much of its benefit.",
+     "suggestion": "Use them at different times of day."},
+    {"id": "vitc_aha", "a": "vitamin_c", "b": "aha", "severity": "caution",
+     "title": "Vitamin C + AHA",
+     "explanation": "Both are acidic. Layering them can sting, especially on sensitive skin.",
+     "suggestion": "Vitamin C in the morning, AHA in the evening."},
+    {"id": "vitc_bha", "a": "vitamin_c", "b": "bha", "severity": "caution",
+     "title": "Vitamin C + BHA",
+     "explanation": "Two low-pH products together may irritate.",
+     "suggestion": "Split them between morning and evening."},
+    {"id": "vitc_retinoid", "a": "vitamin_c", "b": "retinoid", "severity": "caution",
+     "title": "Vitamin C + retinoid",
+     "explanation": "They work best at different times and can be irritating when stacked.",
+     "suggestion": "Vitamin C in the morning, retinoid at night."},
+    {"id": "aha_bha", "a": "aha", "b": "bha", "severity": "medium",
+     "title": "AHA + BHA",
+     "explanation": "Two exfoliants together can easily over-exfoliate.",
+     "suggestion": "Alternate days instead of layering."},
+    {"id": "aha_aha", "a": "aha", "b": "aha", "severity": "caution",
+     "title": "Two AHA products",
+     "explanation": "Doubling up on exfoliating acids raises the chance of irritation.",
+     "suggestion": "Pick one of them per routine."},
+    {"id": "retinoid_retinoid", "a": "retinoid", "b": "retinoid", "severity": "medium",
+     "title": "Two retinoid products",
+     "explanation": "More than one retinoid at once rarely helps and often irritates.",
+     "suggestion": "Use one retinoid per routine."},
+    {"id": "sulfur_retinoid", "a": "sulfur", "b": "retinoid", "severity": "medium",
+     "title": "Sulfur + retinoid",
+     "explanation": "Both can be drying; together they may leave skin tight and flaky.",
+     "suggestion": "Use them on different nights."}
+  ],
+  "slot_rules": [
+    {"id": "retinoid_am", "class": "retinoid", "slot": "am", "severity": "caution",
+     "title": "Retinoid in the morning",
+     "explanation": "Retinoids are usually used at night, because light can weaken them and skin may be more sun-sensitive.",
+     "suggestion": "Move it to your evening routine and wear SPF by day."}
   ]
 }

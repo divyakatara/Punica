@@ -1,17 +1,33 @@
 """Punica API. Run from backend/:  uvicorn app.main:app --reload"""
 
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import get_settings
+from app.db import SessionLocal
 from app.errors import register_error_handlers
 from app.routes import auth, logs, profile, routine, streak
+from app.services.catalog import seed_ingredients
 
 ROUTERS = [auth.router, profile.router, logs.router, routine.router, streak.router]
 
 
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    try:
+        with SessionLocal() as db:
+            seed_ingredients(db)
+    except SQLAlchemyError:
+        logging.getLogger("punica").warning("Database not ready. Run: alembic upgrade head")
+    yield
+
+
 def create_app() -> FastAPI:
-    app = FastAPI(title="Punica API", version="0.1.0")
+    app = FastAPI(title="Punica API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=get_settings().cors_origins,

@@ -15,3 +15,7 @@ Choices made during the unattended build, with reasons.
 | 9 | Streak and freezes are replayed from history on each read; `streak_freezes` and the balance are a stored copy. | Editing a past day can never leave them stale. Side effect: back-filling a day does restore a streak. |
 | 10 | If `JWT_SECRET` is unset the server uses a temporary random secret and warns. Setup writes a random one to `backend/.env`. | Never a hard-coded default secret. |
 | 11 | No login rate limiting yet. | Local app; listed as a limitation. |
+| 12 | The seed has 142 ingredients. Comedogenic ratings are filled only where commonly cited and left null otherwise. | These ratings come from older, contested tests; the app treats them as hints only. |
+| 13 | Fuzzy matching needs 8+ characters, the same first letter and the same digits, with Levenshtein similarity ≥ 0.83. | Prevents merging different substances (e.g. ceteareth-20 vs -12). |
+| 14 | `compatibility_rules.json` was rewritten as class-level rules. The legacy "safe pair" list was dropped; BPO + retinoid is "medium"; vitamin C + niacinamide is no longer flagged. | Follows the brief; the legacy name-pair file could not match AHA/BHA classes. The original is still in the old folder and in git history (Phase 1). |
+| 15 | Conflicts are only flagged between two different products, softened one level if one is rinse-off. | A single formula combining actives is deliberate. |

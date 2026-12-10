@@ -6,7 +6,9 @@ from sqlalchemy import delete, select
 from app.deps import CurrentUser, DbSession, check_log_date
 from app.errors import ApiError
 from app.models import RoutineEvent, UserProduct
-from app.schemas.routine import RoutineIn, RoutineOut
+from app.schemas.routine import ConflictOut, RoutineIn, RoutineOut
+from app.services.conflicts import check_day, check_shelf
+from app.services.shelf import shelf_items
 
 router = APIRouter(prefix="/routine", tags=["routine"])
 
@@ -17,11 +19,18 @@ def _routine(db, user_id: int, day: date) -> RoutineOut:
         .where(RoutineEvent.user_id == user_id, RoutineEvent.local_date == day)
         .order_by(RoutineEvent.id)
     ).all()
-    return RoutineOut(
-        local_date=day,
-        am=[e.product_id for e in events if e.slot == "am"],
-        pm=[e.product_id for e in events if e.slot == "pm"],
-    )
+    am = [e.product_id for e in events if e.slot == "am"]
+    pm = [e.product_id for e in events if e.slot == "pm"]
+    items = shelf_items(db, user_id)
+    conflicts = check_day([items[i] for i in am if i in items], [items[i] for i in pm if i in items])
+    return RoutineOut(local_date=day, am=am, pm=pm, conflicts=[c.to_dict() for c in conflicts])
+
+
+@router.get("/conflicts/shelf", response_model=list[ConflictOut])
+def shelf_conflicts(user: CurrentUser, db: DbSession):
+    """Clashes across everything currently active, whatever the day."""
+    items = shelf_items(db, user.id, active_only=True)
+    return [c.to_dict() for c in check_shelf(items.values())]
 
 
 @router.get("/{day}", response_model=RoutineOut)
