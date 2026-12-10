@@ -10,3 +10,8 @@ Choices made during the unattended build, with reasons.
 | 4 | `framer-motion` pinned to major 11. | Newer majors exist; 11 is a settled API for React 18. |
 | 5 | Old `.env` values (including its `DB_NAME`) were not copied; old MongoDB data is not imported. | MongoDB is dropped. The old file is untouched if the data is ever wanted. |
 | 6 | `.gitattributes` forces LF line endings. | Consistent files across machines. |
+| 7 | Added `users.routine_time`, `users.onboarded_at`, `daily_logs.checked_in_at`, `trigger_findings.kind/score/is_current` and two cache tables to the model in the brief. | Needed for onboarding state, honest streaks (face-map or weather rows are not check-ins), helpers, ranking and caching. |
+| 8 | `PUT /logs` replaces the whole day; `PUT /profile` changes only the fields sent. | A check-in form always holds the whole day; onboarding and settings each hold part of a profile. |
+| 9 | Streak and freezes are replayed from history on each read; `streak_freezes` and the balance are a stored copy. | Editing a past day can never leave them stale. Side effect: back-filling a day does restore a streak. |
+| 10 | If `JWT_SECRET` is unset the server uses a temporary random secret and warns. Setup writes a random one to `backend/.env`. | Never a hard-coded default secret. |
+| 11 | No login rate limiting yet. | Local app; listed as a limitation. |

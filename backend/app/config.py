@@ -1,0 +1,37 @@
+"""Application settings, read from environment variables or backend/.env."""
+
+import logging
+import secrets
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+BACKEND_DIR = Path(__file__).resolve().parents[1]
+DATA_DIR = BACKEND_DIR / "data"
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=BACKEND_DIR / ".env", extra="ignore")
+
+    database_url: str = "sqlite:///./punica.db"
+    jwt_secret: str = ""
+    access_token_minutes: int = 60 * 24 * 7
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+    ai_provider: Literal["mock", "gemini", "anthropic"] = "mock"
+    gemini_api_key: str = ""
+    gemini_model: str = ""
+    anthropic_api_key: str = ""
+    anthropic_model: str = ""
+
+
+@lru_cache
+def get_settings() -> Settings:
+    settings = Settings()
+    if not settings.jwt_secret:
+        # Safe fallback for a first local run: sessions end when the server restarts.
+        logging.getLogger("punica").warning("JWT_SECRET is not set; using a temporary secret.")
+        settings.jwt_secret = secrets.token_urlsafe(48)
+    return settings
