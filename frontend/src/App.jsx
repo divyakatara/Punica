@@ -13,6 +13,7 @@ import Routine from './pages/Routine.jsx';
 import Shelf from './pages/Shelf.jsx';
 import Insights from './pages/Insights.jsx';
 import Settings from './pages/Settings.jsx';
+import Chat from './pages/Chat.jsx';
 import Signup from './pages/Signup.jsx';
 
 /** Hold routing until we know whether the saved session is still valid. */
@@ -60,6 +61,7 @@ export default function App() {
                 <Route path="/shelf" element={<Shelf />} />
                 <Route path="/insights" element={<Insights />} />
                 <Route path="/settings" element={<Settings />} />
+                <Route path="/chat" element={<Chat />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />

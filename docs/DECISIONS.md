@@ -40,3 +40,7 @@ Choices made during the unattended build, with reasons.
 | 34 | Weather uses the day's maximum UV and temperature and mean humidity, not the reading at the moment of the visit. | A 7 a.m. reading would call every day low-UV, and the trigger engine needs a per-day value. |
 | 35 | Location comes only from a city the user picks; the device's location is never requested. | Less personal data, and city-level weather is enough. |
 | 36 | Weather with a missing air-quality reading is shown but not cached. | The next visit can fill it in. |
+| 37 | Chat transcripts are never stored; the browser keeps the current session in memory and sends the last turns with each question. | The brief allows storing only with a delete option; not storing is simpler and more private. |
+| 38 | A rule-based safety check runs on every chat message. Face or lip swelling and breathing trouble return a fixed urgent-care notice and the model is not called. | Safety advice must not depend on a model, or on there being a key. It is keyword matching and will miss phrasings; the system prompt is the second layer. |
+| 39 | Chat context omits name, email, city and free-text notes. | The assistant doesn't need them, and they would leave the server for a third-party API. |
+| 40 | The mock chat reply lists the patterns the real model would receive. | Makes the demo useful while being clearly labelled as not AI. |

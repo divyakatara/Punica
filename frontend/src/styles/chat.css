@@ -1,0 +1,15 @@
+.chat { display: grid; gap: 0.75rem; width: min(46rem, 100%); justify-self: center; }
+.chat__log { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; min-height: 12rem; }
+.chat__welcome { display: grid; justify-items: center; gap: 0.7rem; padding: 1.5rem 0; text-align: center; font-size: 1.1rem; }
+.chat__welcome > span { font-size: 2.2rem; }
+.chat__suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.bubble { max-width: min(85%, 34rem); padding: 0.8rem 1rem; border-radius: 20px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: var(--shadow-card); }
+.bubble--user { align-self: flex-end; background: var(--hibiscus-deep); color: #fff; border-bottom-right-radius: 6px; }
+.bubble--assistant { align-self: flex-start; background: #fff; border-bottom-left-radius: 6px; }
+.bubble--typing { color: var(--bark-mid); }
+.safety { display: grid; gap: 0.25rem; padding: 0.75rem 0.85rem; border-radius: var(--radius-md); background: #fbf0d8; border: 1px solid #d4a853; margin-bottom: 0.4rem; white-space: normal; }
+.safety--urgent { background: #fde3e6; border: 2px solid var(--hibiscus-deep); }
+.chat__form { display: flex; gap: 0.5rem; align-items: stretch; }
+.chat__form textarea { flex: 1; min-width: 0; resize: vertical; }
+.chat__privacy { font-size: 0.75rem; text-align: center; }
+.chat > .badge { justify-self: center; text-transform: none; }
