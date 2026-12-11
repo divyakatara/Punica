@@ -40,7 +40,7 @@ def test_mock_reply_is_labelled(client, alice):
 
 def test_context_is_built_on_the_server(client, alice, db, provider):
     headers, user_id = alice
-    client.put("/profile", json={"name": "Alice Secretname", "skin_type": "oily", "city": "Pune"}, headers=headers)
+    client.put("/profile", json={"name": "Alice Secretname", "skin_types": ["oily"], "city": "Pune"}, headers=headers)
     seed_history(db, user_id)
     client.post("/insights/recompute", headers=headers)
     body = ask(client, headers, "Why did I break out?").json()

@@ -113,11 +113,9 @@
   gap: 0.75rem;
   margin-bottom: 2rem;
 }
-.ob-options--grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-}
+/* Long chip lists scroll inside the card, so the buttons stay in reach. */
+.ob-picker { max-height: min(46vh, 21rem); overflow-y: auto; margin: 0 -0.35rem 1.5rem; padding: 0.2rem 0.35rem; overscroll-behavior: contain; }
+.ob-picker .chip { font-size: 0.88rem; }
 
 /* ── Option button ── */
 .ob-option {
@@ -195,5 +193,17 @@
 /* ── Responsive ── */
 @media (max-width: 480px) {
   .ob-card { padding: 2rem 1.5rem; }
-  .ob-options--grid { grid-template-columns: 1fr; }
+  .ob-picker .chip { padding: 0.4rem 0.7rem; min-height: 2.25rem; font-size: 0.82rem; }
 }
+
+/* ── Finale ── */
+.finale { display: grid; justify-items: center; gap: 0.8rem; text-align: center; }
+.finale .ob-question { margin: 0; overflow-wrap: anywhere; }
+.finale__lead { color: var(--bark-mid); font-size: 1.05rem; }
+.finale__summary { width: 100%; display: grid; gap: 0.7rem; padding: 0.9rem; border-radius: var(--radius-md); background: linear-gradient(160deg, var(--petal), var(--cream)); }
+.finale__row h2 { font-family: var(--font-body); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bark-mid); margin-bottom: 0.35rem; }
+.finale__row ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+.finale__row li { padding: 0.25rem 0.65rem; border-radius: 999px; background: #fff; border: 1px solid var(--hibiscus-pale); font-size: 0.82rem; }
+.finale__next { font-weight: 700; }
+.finale .disclaimer { font-size: 0.78rem; }
+.finale__cta { width: 100%; flex: none; }

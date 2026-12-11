@@ -15,7 +15,7 @@ class User(Base):
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     name: Mapped[str] = mapped_column(String(80), default="", nullable=False)
 
-    skin_type: Mapped[str | None] = mapped_column(String(20))
+    skin_types: Mapped[list[str]] = mapped_column(JSON, default=list, server_default="[]", nullable=False)
     concerns: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
     allergies: Mapped[list[str]] = mapped_column(JSON, default=list, nullable=False)
     routine_time: Mapped[str | None] = mapped_column(String(10))

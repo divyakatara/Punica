@@ -56,10 +56,10 @@ def test_protected_routes_need_a_valid_token(client, alice):
 
 def test_profile_partial_update_and_onboarding(client, alice):
     headers = alice[0]
-    body = {"name": "Alice", "skin_type": "oily", "concerns": ["Acne"], "onboarded": True}
+    body = {"name": "Alice", "skin_types": ["oily", "sensitive"], "concerns": ["Acne"], "onboarded": True}
     saved = client.put("/profile", json=body, headers=headers).json()
     assert saved["onboarded"] is True and saved["concerns"] == ["acne"]
     again = client.put("/profile", json={"allergies": ["Fragrance"]}, headers=headers).json()
     assert again["name"] == "Alice" and again["allergies"] == ["fragrance"]
     assert client.put("/profile", json={"timezone": "Mars/Base"}, headers=headers).status_code == 422
-    assert client.put("/profile", json={"skin_type": "shiny"}, headers=headers).status_code == 422
+    assert client.put("/profile", json={"skin_types": ["shiny"]}, headers=headers).status_code == 422

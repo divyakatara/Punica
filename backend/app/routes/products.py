@@ -10,8 +10,9 @@ from app.schemas.products import IngredientOut, LabelScanOut, ManualProductIn, P
 from app.services import openbeautyfacts
 from app.services.ai import AIError, get_provider
 from app.services.catalog import set_ingredients
-from app.services.ingredient_normalizer import build_lookup, normalize
-from app.services.products import matches_allergy, product_out
+from app.services.ingredient_normalizer import build_lookup, label_name, normalize
+from app.services.dislikes import matches_dislike
+from app.services.products import product_out
 
 router = APIRouter(prefix="/products", tags=["products"])
 
@@ -87,9 +88,9 @@ def scan_label(user: CurrentUser, db: DbSession, image: Annotated[UploadFile, Fi
         row = known.get(parsed.name)
         if row:
             out = IngredientOut.model_validate(row)
-            out.allergy_match = matches_allergy(row, user.allergies)
+            out.allergy_match = matches_dislike(row, user.allergies)
         else:
-            out = IngredientOut(inci_name=parsed.name, display_name=parsed.name.title(), classes=[],
+            out = IngredientOut(inci_name=parsed.name, display_name=label_name(parsed), classes=[],
                                 comedogenic_rating=None, notes=None)
         preview.append(out)
     return LabelScanOut(extracted_text=text, ingredients=preview, provider=provider.name,

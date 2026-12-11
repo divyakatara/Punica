@@ -4,11 +4,19 @@ const list = (entries) => entries.map(([value, label, emoji]) => ({ value, label
 
 export const SKIN_TYPES = list([
   ['oily', 'Oily', '💧'], ['dry', 'Dry', '🌵'], ['combination', 'Combination', '☯️'],
-  ['normal', 'Normal', '✨'], ['sensitive', 'Sensitive', '🌿'],
+  ['normal', 'Normal', '✨'], ['sensitive', 'Sensitive', '🌿'], ['acne_prone', 'Acne-prone', '🫧'],
+  ['dehydrated', 'Dehydrated', '🏜️'], ['not_sure', 'Not sure', '🤷'],
 ]);
+// "aging" and "pores" keep their original stored values.
 export const CONCERNS = list([
-  ['acne', 'Acne', '🔴'], ['dryness', 'Dryness', '💨'], ['pigmentation', 'Pigmentation', '🌓'],
-  ['aging', 'Fine lines', '⏳'], ['dullness', 'Dullness', '🌥️'], ['pores', 'Large pores', '🔬'],
+  ['acne', 'Acne', '🔴'], ['blackheads', 'Blackheads', '⚫'], ['whiteheads', 'Whiteheads', '⚪'],
+  ['dryness', 'Dryness', '💨'], ['oiliness', 'Oiliness', '💧'], ['pigmentation', 'Pigmentation', '🌓'],
+  ['dark_spots', 'Dark spots', '🟤'], ['acne_scars', 'Acne scars', '🩹'], ['uneven_tone', 'Uneven tone', '🎨'],
+  ['dullness', 'Dullness', '🌥️'], ['pores', 'Large pores', '🔬'], ['aging', 'Fine lines', '⏳'],
+  ['redness', 'Redness', '🍒'], ['sensitivity', 'Sensitivity', '🌿'], ['dark_circles', 'Dark circles', '🌙'],
+  ['puffiness', 'Puffiness', '🎈'], ['tanning', 'Tanning', '☀️'], ['texture', 'Texture', '🧶'],
+  ['melasma', 'Melasma', '🗺️'], ['eczema_prone', 'Eczema-prone', '🧴'], ['rosacea_prone', 'Rosacea-prone', '🌹'],
+  ['dehydration', 'Dehydration', '🥤'],
 ]);
 export const ROUTINE_TIMES = list([
   ['5min', '5 minutes', '⚡'], ['10min', '10 minutes', '🕐'],
@@ -17,8 +25,12 @@ export const ROUTINE_TIMES = list([
 export const ALLERGIES = list([
   ['fragrance', 'Fragrance', '🌸'], ['essential_oil', 'Essential oils', '🍋'], ['paraben', 'Parabens', '🧪'],
   ['sulfate', 'Sulfates', '🫧'], ['drying_alcohol', 'Drying alcohols', '🥃'], ['lanolin', 'Lanolin', '🐑'],
+  ['silicone', 'Silicones', '🪩'], ['mineral_oil', 'Mineral oil', '🛢️'], ['coconut_oil', 'Coconut oil', '🥥'],
+  ['retinoid', 'Retinoids', '🌙'], ['aha', 'AHAs', '🍇'], ['bha', 'BHAs (salicylic acid)', '🌾'],
+  ['benzoyl_peroxide', 'Benzoyl peroxide', '💥'], ['vitamin_c', 'Vitamin C', '🍊'], ['niacinamide', 'Niacinamide', '💎'],
+  ['chemical_filter', 'Chemical sunscreen filters', '🕶️'], ['nut_oil', 'Nut oils', '🌰'],
+  ['none', 'Nothing I know of', '😌'],
 ]);
-
 export const SKIN_FACES = list([
   [1, 'Rough', '😣'], [2, 'Not great', '🙁'], [3, 'Okay', '😐'], [4, 'Good', '🙂'], [5, 'Glowing', '🤩'],
 ]);

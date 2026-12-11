@@ -3,17 +3,27 @@ import CityPicker from '../components/CityPicker.jsx';
 import PageHeader from '../components/layout/PageHeader.jsx';
 import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
-import { ChipGroup } from '../components/ui/Chips.jsx';
+import ChoicePicker from '../components/ui/ChoicePicker.jsx';
 import Input from '../components/ui/Input.jsx';
 import { useToast } from '../components/ui/Toast.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { ALLERGIES, CONCERNS, SKIN_TYPES } from '../data/options.js';
+import { properName } from '../utils/text.js';
+
+function Choices({ title, ...picker }) {
+  return (
+    <div className="stack">
+      <h3 className="choices__title">{title}</h3>
+      <ChoicePicker label={title} {...picker} />
+    </div>
+  );
+}
 
 export default function Settings() {
   const { user, updateProfile } = useAuth();
   const notify = useToast();
   const [form, setForm] = useState({
-    name: user.name ?? '', skin_type: user.skin_type, concerns: user.concerns, allergies: user.allergies,
+    name: user.name ?? '', skin_types: user.skin_types, concerns: user.concerns, allergies: user.allergies,
   });
   const [saving, setSaving] = useState(false);
   const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }));
@@ -29,8 +39,9 @@ export default function Settings() {
 
   async function submit(event) {
     event.preventDefault();
+    if (!form.skin_types.length) return notify('Pick at least one skin type, or "Not sure".', 'error');
     setSaving(true);
-    await save({ ...form, name: form.name.trim() || null }, 'Profile saved ✓');
+    await save({ ...form, name: form.name.trim() ? properName(form.name) : null }, 'Profile saved ✓');
     setSaving(false);
   }
 
@@ -41,10 +52,11 @@ export default function Settings() {
         <Card label="About your skin">
           <form className="stack" onSubmit={submit}>
             <Input label="Name" maxLength={80} value={form.name} onChange={(e) => set('name')(e.target.value)} />
-            <ChipGroup label="Skin type" options={SKIN_TYPES} value={form.skin_type} onChange={set('skin_type')} />
-            <ChipGroup label="Concerns" options={CONCERNS} multiple value={form.concerns} onChange={set('concerns')} />
-            <ChipGroup label="Flag these on products" options={ALLERGIES} multiple value={form.allergies}
-              onChange={set('allergies')} />
+            <Choices title="Skin type" options={SKIN_TYPES} value={form.skin_types} onChange={set('skin_types')}
+              exclusive="not_sure" />
+            <Choices title="Concerns" options={CONCERNS} value={form.concerns} onChange={set('concerns')} allowOther />
+            <Choices title="Skin dislikes (flagged on products)" options={ALLERGIES} value={form.allergies}
+              onChange={set('allergies')} exclusive="none" allowOther />
             <Button type="submit" loading={saving}>Save profile</Button>
           </form>
         </Card>

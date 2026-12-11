@@ -85,9 +85,9 @@ def build_context(db: Session, user: User, today: date) -> str:
         for r in store.visible_findings(db, user.id)
     ]
     sections = [
-        ("PROFILE", [f"- Skin type: {user.skin_type or 'unknown'}",
+        ("PROFILE", [f"- Skin type: {', '.join(user.skin_types) or 'unknown'}",
                      f"- Concerns: {', '.join(user.concerns) or 'none given'}",
-                     f"- Avoids: {', '.join(user.allergies) or 'nothing flagged'}",
+                     f"- Avoids: {', '.join(a for a in user.allergies if a != 'none') or 'nothing flagged'}",
                      f"- Today: {today.isoformat()}"]),
         ("ACTIVE PRODUCTS AND INGREDIENT TYPES", _products(db, user.id) or ["- None on their shelf."]),
         (f"LAST {WINDOW_DAYS} DAYS", _recent_days(db, user.id, today)),

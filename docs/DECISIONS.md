@@ -46,3 +46,10 @@ Choices made during the unattended build, with reasons.
 | 40 | The mock chat reply lists the patterns the real model would receive. | Makes the demo useful while being clearly labelled as not AI. |
 | 41 | Simultaneous writes of the same day (weather, insight recompute, streak freezes) are caught and resolved; any other becomes a 409, not a 500. | Found during the page sweep: two requests could both try to insert. |
 | 42 | After the build, a second recall improvement pass found no change worth adopting. | Every option traded false alarms for recall or added complexity for little gain; recorded in `docs/BENCHMARK.md`. |
+| 43 | Round 2: `skin_type` became the list `skin_types` (migration 0002). "Not sure" and "Nothing I know of" are exclusive, enforced in the app and the API. | The brief asks for multi-select; the API shouldn't accept contradictions. |
+| 44 | The stored concern values `aging` and `pores` are kept, shown as "Fine lines" and "Large pores". | No need to rewrite existing data for a label. |
+| 45 | Typed dislikes are resolved when products are read, not when saved. | The user's own words are kept, and they benefit from later additions to the ingredient list. |
+| 46 | Unknown ingredients now keep the label's "(common name)" in their display name. | "Azadirachta Indica (Neem)" must be findable by someone who types "neem". |
+| 47 | "Nut oils" matches almond, argan, walnut, hazelnut, macadamia, peanut, cashew, pistachio and brazil nut names. Coconut is its own choice; shea is not included. | There is no single standard list; shea is rarely a cosmetic allergen. Not medical advice. |
+| 48 | Browser checks run on ports 8010 and 5183 with their own database and build. | The owner's dev servers were running on 8000 and 5173; checks must never touch them or their data. |
+| 49 | The owner's local database is backed up to `.tmp/` and migrated as each migration lands. | Their `--reload` server picks up new model code immediately and would fail against the old schema. |

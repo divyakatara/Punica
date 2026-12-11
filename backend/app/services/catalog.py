@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.config import DATA_DIR
 from app.models import Ingredient, Product, ProductIngredient
-from app.services.ingredient_normalizer import build_lookup, normalize
+from app.services.ingredient_normalizer import build_lookup, label_name, normalize
 
 SEED_FILE = DATA_DIR / "ingredients_seed.json"
 
@@ -42,7 +42,7 @@ def set_ingredients(db: Session, product: Product, text: str) -> list[str]:
     for position, parsed in enumerate(normalize(text, lookup)):
         ingredient = by_name.get(parsed.name)
         if ingredient is None:
-            ingredient = Ingredient(inci_name=parsed.name, display_name=parsed.name.title(),
+            ingredient = Ingredient(inci_name=parsed.name, display_name=label_name(parsed),
                                     aliases=[], classes=[])
             db.add(ingredient)
             by_name[parsed.name] = ingredient

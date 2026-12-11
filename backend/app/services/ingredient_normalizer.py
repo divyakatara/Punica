@@ -117,6 +117,11 @@ def match(item: str, lookup: Mapping[str, str]) -> ParsedIngredient | None:
     return ParsedIngredient(bare, item, False)
 
 
+def label_name(parsed: ParsedIngredient) -> str:
+    """Display name for an unknown ingredient, keeping the label's "(common name)"."""
+    return " ".join(_PERCENT.sub(" ", parsed.raw).split()).strip(" .*:-").title()[:200]
+
+
 def normalize(text: str, lookup: Mapping[str, str]) -> list[ParsedIngredient]:
     """Parse label text, keeping label order and dropping repeats."""
     results: dict[str, ParsedIngredient] = {}

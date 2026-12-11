@@ -52,7 +52,7 @@ def seed_demo(db: Session, seed: int = DEMO_SEED) -> User:
     _wipe(db)
     rng = np.random.default_rng(seed)
     user = User(
-        email=EMAIL, password_hash=hash_password(PASSWORD), name="Mira", skin_type="combination",
+        email=EMAIL, password_hash=hash_password(PASSWORD), name="Mira", skin_types=["combination", "acne_prone"],
         concerns=["acne"], allergies=["fragrance"], routine_time="10 minutes", onboarded_at=utcnow(),
         city="Pune", lat=18.52, lon=73.86, timezone="Asia/Kolkata")
     db.add(user)

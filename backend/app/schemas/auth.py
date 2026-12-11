@@ -17,7 +17,7 @@ class UserOut(Out):
     id: int
     email: str
     name: str
-    skin_type: str | None
+    skin_types: list[str]
     concerns: list[str]
     allergies: list[str]
     routine_time: str | None

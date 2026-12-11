@@ -5,6 +5,7 @@ from datetime import date
 
 from app.models import Product, User, UserProduct
 from app.schemas.products import IngredientOut, ProductOut, ShelfEntryOut
+from app.services.dislikes import matches_dislike
 
 
 def add_months(start: date, months: int) -> date:
@@ -13,20 +14,11 @@ def add_months(start: date, months: int) -> date:
     return date(year, month, min(start.day, calendar.monthrange(year, month)[1]))
 
 
-def matches_allergy(ingredient, allergies: list[str]) -> bool:
-    """An allergy matches an ingredient's name, alias or class ("fragrance", "paraben", ...)."""
-    names = [ingredient.inci_name, ingredient.display_name.lower(), *ingredient.aliases]
-    for allergy in (a.strip().lower() for a in allergies):
-        if allergy and (allergy in ingredient.classes or any(allergy in n.lower() for n in names)):
-            return True
-    return False
-
-
 def product_out(product: Product, user: User) -> ProductOut:
     ingredients = []
     for link in product.ingredient_links:
         out = IngredientOut.model_validate(link.ingredient)
-        out.allergy_match = matches_allergy(link.ingredient, user.allergies)
+        out.allergy_match = matches_dislike(link.ingredient, user.allergies)
         ingredients.append(out)
     return ProductOut(id=product.id, name=product.name, brand=product.brand, category=product.category,
                       source=product.source, ingredients=ingredients, has_ingredients=bool(ingredients))

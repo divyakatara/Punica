@@ -6,7 +6,7 @@ from app.schemas.auth import UserOut
 from app.schemas.profile import ProfileIn
 
 router = APIRouter(prefix="/profile", tags=["profile"])
-NOT_NULLABLE = {"name", "concerns", "allergies", "timezone"}
+NOT_NULLABLE = {"name", "skin_types", "concerns", "allergies", "timezone"}
 
 
 @router.get("", response_model=UserOut)
