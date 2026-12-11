@@ -11,7 +11,7 @@ from app.config import get_settings
 from app.db import SessionLocal
 from app.errors import register_error_handlers
 from app.routes import auth, chat, insights, logs, products, profile, routine, shelf, streak, weather
-from app.services.catalog import seed_ingredients
+from app.services.catalog import seed_ingredients, seed_starter_catalog
 
 ROUTERS = [auth.router, profile.router, logs.router, routine.router, streak.router, shelf.router, products.router, insights.router, weather.router, chat.router]
 
@@ -21,6 +21,7 @@ async def lifespan(_: FastAPI):
     try:
         with SessionLocal() as db:
             seed_ingredients(db)
+            seed_starter_catalog(db)
     except SQLAlchemyError:
         logging.getLogger("punica").warning("Database not ready. Run: alembic upgrade head")
     yield

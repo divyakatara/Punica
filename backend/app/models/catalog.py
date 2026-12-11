@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import JSON, ForeignKey, String, Text, UniqueConstraint
+from sqlalchemy import JSON, ForeignKey, String, Text, UniqueConstraint, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db import Base
@@ -31,10 +31,13 @@ class Product(Base):
     category: Mapped[str] = mapped_column(String(30), default="other", nullable=False)
     source: Mapped[str] = mapped_column(String(20), nullable=False)
     external_id: Mapped[str | None] = mapped_column(String(80))
-    # NULL means shared (e.g. Open Beauty Facts); otherwise private to that user.
-    created_by_user_id: Mapped[int | None] = mapped_column(
-        ForeignKey("users.id", ondelete="CASCADE"), index=True
-    )
+    # Who added it. Never sent to the app; the product stays if the account goes.
+    contributed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    shared: Mapped[bool] = mapped_column(default=False, server_default=false(), nullable=False)
+    verified: Mapped[bool] = mapped_column(default=False, server_default=false(), nullable=False)
+    country: Mapped[str | None] = mapped_column(String(2))
+    barcode: Mapped[str | None] = mapped_column(String(14), index=True)
+    times_added: Mapped[int] = mapped_column(default=0, server_default="0", nullable=False)
     created_at: Mapped[datetime] = timestamp_column()
 
     ingredient_links: Mapped[list["ProductIngredient"]] = relationship(
@@ -55,3 +58,16 @@ class ProductIngredient(Base):
 
     product: Mapped[Product] = relationship(back_populates="ingredient_links")
     ingredient: Mapped[Ingredient] = relationship(lazy="joined")
+
+
+class ProductSuggestion(Base):
+    """A user's proposed ingredient list for a shared product. Not yet moderated."""
+
+    __tablename__ = "product_suggestions"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    product_id: Mapped[int] = mapped_column(ForeignKey("products.id", ondelete="CASCADE"), index=True, nullable=False)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True, nullable=False)
+    ingredients_text: Mapped[str] = mapped_column(Text, nullable=False)
+    note: Mapped[str | None] = mapped_column(String(300))
+    created_at: Mapped[datetime] = timestamp_column()

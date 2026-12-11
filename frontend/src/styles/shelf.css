@@ -36,3 +36,9 @@
 .ingredients li { line-height: 1.8; }
 .ingredients .badge { margin-left: 0.35rem; text-transform: none; }
 .ingredients__flagged { background: var(--hibiscus-pale); border-radius: var(--radius-sm); padding: 0 0.3rem; }
+
+.community-note { font-size: 0.75rem; color: var(--leaf-text); }
+.barcode-row { align-items: flex-end; flex-wrap: nowrap; }
+.barcode-row > :first-child { flex: 1; min-width: 0; }
+.barcode-row > .btn { margin-bottom: 1.5rem; }
+.results .badge { text-transform: none; }

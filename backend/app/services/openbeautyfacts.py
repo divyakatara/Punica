@@ -14,6 +14,8 @@ from app.services.catalog import set_ingredients
 logger = logging.getLogger("punica")
 
 SEARCH_URL = "https://world.openbeautyfacts.org/cgi/search.pl"
+PRODUCT_URL = "https://world.openbeautyfacts.org/api/v2/product/{code}.json"
+FIELDS = "code,product_name,brands,ingredients_text,ingredients_text_en,categories_tags"
 USER_AGENT = "Punica/0.1 (skincare tracker)"
 TIMEOUT_SECONDS = 6.0
 CACHE_FOR = timedelta(days=7)
@@ -48,7 +50,7 @@ def guess_category(text: str) -> str:
 def fetch(query: str) -> list[dict]:
     params = {
         "search_terms": query, "search_simple": 1, "action": "process", "json": 1, "page_size": PAGE_SIZE,
-        "fields": "code,product_name,brands,ingredients_text,ingredients_text_en,categories_tags",
+        "fields": FIELDS,
     }
     try:
         response = httpx.get(SEARCH_URL, params=params, headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT_SECONDS)
@@ -63,11 +65,10 @@ def _upsert(db: Session, item: dict) -> Product | None:
     code, name = str(item.get("code") or "").strip(), (item.get("product_name") or "").strip()
     if not code or not name:
         return None
-    product = db.scalar(
-        select(Product).where(Product.source == "openbeautyfacts", Product.external_id == code[:80])
-    )
+    # By barcode alone: a user filling in missing ingredients changes the row's source.
+    product = db.scalar(select(Product).where(Product.external_id == code[:80]).limit(1))
     if product is None:
-        product = Product(source="openbeautyfacts", external_id=code[:80])
+        product = Product(source="openbeautyfacts", external_id=code[:80], shared=True)
         db.add(product)
     product.name = name[:200]
     product.brand = (item.get("brands") or "").split(",")[0].strip()[:120] or None
@@ -96,3 +97,29 @@ def search(db: Session, query: str) -> list[Product]:
     cached.product_ids, cached.fetched_at = [p.id for p in products], utcnow()
     db.commit()
     return products
+
+
+def fetch_barcode(code: str) -> dict | None:
+    """One product by barcode, or None if Open Beauty Facts doesn't know it."""
+    try:
+        response = httpx.get(PRODUCT_URL.format(code=code), params={"fields": FIELDS},
+                             headers={"User-Agent": USER_AGENT}, timeout=TIMEOUT_SECONDS)
+        if response.status_code == 404:
+            return None
+        response.raise_for_status()
+        payload = response.json()
+    except (httpx.HTTPError, ValueError) as error:
+        logger.warning("Open Beauty Facts barcode lookup failed: %s", type(error).__name__)
+        raise SearchUnavailable from error
+    if payload.get("status") != 1:
+        return None
+    return {**(payload.get("product") or {}), "code": code}
+
+
+def lookup_barcode(db: Session, code: str) -> Product | None:
+    item = fetch_barcode(code)
+    product = _upsert(db, item) if item else None
+    if product:
+        product.barcode = code
+        db.commit()
+    return product

@@ -1,16 +1,17 @@
 from typing import Annotated
 
-from fastapi import APIRouter, File, Query, UploadFile
+from fastapi import APIRouter, File, Path, Query, UploadFile
 from sqlalchemy import or_, select
 
 from app.deps import CurrentUser, DbSession
 from app.errors import ApiError
 from app.models import Ingredient, Product
-from app.schemas.products import IngredientOut, LabelScanOut, ManualProductIn, ProductOut, SearchOut
-from app.services import openbeautyfacts
+from app.schemas.products import (
+    BarcodeOut, IngredientOut, IngredientsIn, LabelScanOut, ManualProductIn, ProductOut, SearchOut, SuggestionIn)
+from app.services import community, openbeautyfacts
 from app.services.ai import AIError, get_provider
-from app.services.catalog import set_ingredients
 from app.services.ingredient_normalizer import build_lookup, label_name, normalize
+from app.services.community import visible_to
 from app.services.dislikes import matches_dislike
 from app.services.products import product_out
 
@@ -30,36 +31,77 @@ def sniff_image(data: bytes) -> str | None:
     return None
 
 
+def _visible_product(db: DbSession, user_id: int, product_id: int) -> Product:
+    product = db.scalar(select(Product).where(Product.id == product_id, visible_to(user_id)))
+    if product is None:
+        raise ApiError(404, "not_found", "We couldn't find that product.")
+    return product
+
+
 @router.get("/search", response_model=SearchOut)
-def search_products(user: CurrentUser, db: DbSession, q: Annotated[str, Query(min_length=2, max_length=120)]):
-    try:
-        products = openbeautyfacts.search(db, q)
-    except openbeautyfacts.SearchUnavailable:
-        db.rollback()
-        # Fall back to anything we already know about.
-        pattern = f"%{q.strip()}%"
-        products = db.scalars(
-            select(Product)
-            .where(Product.created_by_user_id.is_(None), or_(Product.name.ilike(pattern), Product.brand.ilike(pattern)))
-            .limit(15)
-        ).all()
-        return SearchOut(
-            status="unavailable",
-            message="Product search is unavailable right now. You can type the product in instead.",
-            results=[product_out(p, user) for p in products],
-        )
-    return SearchOut(status="ok", results=[product_out(p, user) for p in products])
+def search_products(user: CurrentUser, db: DbSession, q: Annotated[str, Query(min_length=2, max_length=120)],
+                    local_only: bool = False):
+    """The Punica catalog first, then Open Beauty Facts.
+
+    `local_only` is for search-as-you-type: the public database is only asked on a real search.
+    """
+    local = community.search(db, user, q)
+    status, message, wider = "ok", None, []
+    if not local_only:
+        try:
+            wider = openbeautyfacts.search(db, q)
+        except openbeautyfacts.SearchUnavailable:
+            db.rollback()
+            status = "unavailable"
+            message = "The wider product database isn't responding, so these are from Punica's own catalog."
+            local = community.search(db, user, q)
+            wider = community.search(db, user, q, sources=("openbeautyfacts",))
+    seen = {community.identity(p.brand, p.name) for p in local}
+    results = local + [p for p in wider if community.identity(p.brand, p.name) not in seen]
+    return SearchOut(status=status, message=message, results=[product_out(p, user) for p in results])
+
+
+@router.get("/barcode/{code}", response_model=BarcodeOut)
+def find_by_barcode(code: Annotated[str, Path(pattern=r"^[0-9]{8,14}$")], user: CurrentUser, db: DbSession):
+    product = db.scalar(select(Product).where(
+        visible_to(user.id), or_(Product.barcode == code, Product.external_id == code)).limit(1))
+    if product is None:
+        try:
+            product = openbeautyfacts.lookup_barcode(db, code)
+        except openbeautyfacts.SearchUnavailable:
+            return BarcodeOut(status="unavailable")
+    if product is None:
+        return BarcodeOut(status="not_found")
+    return BarcodeOut(status="found", product=product_out(product, user))
 
 
 @router.post("/manual", response_model=ProductOut, status_code=201)
 def create_product(body: ManualProductIn, user: CurrentUser, db: DbSession):
-    product = Product(name=body.name, brand=body.brand or None, category=body.category,
-                      source=body.source, created_by_user_id=user.id)
-    db.add(product)
-    if body.ingredients_text.strip():
-        set_ingredients(db, product, body.ingredients_text)
+    product = community.contribute(
+        db, user, name=body.name, brand=body.brand or None, category=body.category, source=body.source,
+        ingredients_text=body.ingredients_text, barcode=body.barcode)
     db.commit()
     return product_out(product, user)
+
+
+@router.post("/{product_id}/ingredients", response_model=ProductOut)
+def add_missing_ingredients(product_id: int, body: IngredientsIn, user: CurrentUser, db: DbSession):
+    """Fill in a product that has no ingredient list yet, for everyone."""
+    product = _visible_product(db, user.id, product_id)
+    if product.ingredient_links:
+        raise ApiError(409, "has_ingredients", "This product already has ingredients. You can suggest a correction.")
+    if community.is_sample_label(db, body.ingredients_text):
+        raise ApiError(422, "sample_text", "That's the demo sample, not your label. Please type what's printed.")
+    community.add_ingredients(db, user, product, body.ingredients_text, body.source)
+    db.commit()
+    return product_out(product, user)
+
+
+@router.post("/{product_id}/suggestions", status_code=201)
+def suggest_correction(product_id: int, body: SuggestionIn, user: CurrentUser, db: DbSession):
+    community.suggest(db, user, _visible_product(db, user.id, product_id), body.ingredients_text, body.note)
+    db.commit()
+    return {"status": "received"}
 
 
 @router.post("/label-scan", response_model=LabelScanOut)

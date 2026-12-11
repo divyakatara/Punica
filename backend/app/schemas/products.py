@@ -1,13 +1,14 @@
 import datetime as dt
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import Field
+from pydantic import Field, StringConstraints
 
 from app.schemas.common import Out, ShortText, Strict
 
 Category = Literal["cleanser", "toner", "essence", "serum", "treatment", "eye_cream", "moisturiser",
                    "face_oil", "sunscreen", "mask", "other"]
 Status = Literal["active", "paused", "finished"]
+Barcode = Annotated[str, StringConstraints(strip_whitespace=True, pattern=r"^[0-9]{8,14}$")]
 
 
 class IngredientOut(Out):
@@ -27,6 +28,7 @@ class ProductOut(Out):
     source: str
     ingredients: list[IngredientOut]
     has_ingredients: bool
+    community: bool = False  # added by a user, not verified
 
 
 class ShelfEntryOut(Out):
@@ -63,6 +65,7 @@ class ManualProductIn(Strict):
     category: Category = "other"
     ingredients_text: str = Field(default="", max_length=6000)
     source: Literal["manual", "label_scan"] = "manual"
+    barcode: Barcode | None = None
 
 
 class SearchOut(Out):
@@ -78,3 +81,18 @@ class LabelScanOut(Out):
     ingredients: list[IngredientOut]
     provider: str
     is_sample: bool
+
+
+class IngredientsIn(Strict):
+    ingredients_text: str = Field(min_length=3, max_length=6000)
+    source: Literal["manual", "label_scan"] = "manual"
+
+
+class SuggestionIn(Strict):
+    ingredients_text: str = Field(min_length=3, max_length=6000)
+    note: str | None = Field(default=None, max_length=300)
+
+
+class BarcodeOut(Out):
+    status: Literal["found", "not_found", "unavailable"]
+    product: ProductOut | None = None

@@ -59,15 +59,16 @@ def test_search_falls_back_when_the_service_is_down(client, alice, seeded, monke
     assert [p["name"] for p in body["results"]] == ["Calm Cream"]
 
 
-def test_manual_product_allergy_flags_and_privacy(client, alice, bob, seeded):
+def test_manual_product_allergy_flags_are_per_user(client, alice, bob, seeded):
     client.put("/profile", json={"allergies": ["fragrance"]}, headers=alice[0])
     product = client.post("/products/manual", headers=alice[0], json={
         "name": "Rose Mist", "category": "toner", "ingredients_text": "Water, Linalool, Glycerin, Moonbeam Extract",
     }).json()
     flags = {i["inci_name"]: i["allergy_match"] for i in product["ingredients"]}
     assert flags == {"water": False, "linalool": True, "glycerin": False, "moonbeam extract": False}
-    # Bob cannot put Alice's private product on his shelf.
-    assert client.post("/shelf", json={"product_id": product["id"]}, headers=bob[0]).status_code == 404
+    # The product is shared, but the flags follow whoever is looking.
+    seen = client.post("/shelf", json={"product_id": product["id"]}, headers=bob[0]).json()["product"]
+    assert not any(i["allergy_match"] for i in seen["ingredients"])
 
 
 def test_shelf_lifecycle(client, alice, bob, seeded):

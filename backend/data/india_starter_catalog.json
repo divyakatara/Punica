@@ -1,0 +1,1001 @@
+{
+ "note": "Starter list of products sold in India: names and categories only. Ingredients are added by users from their own labels. Never fill them in from memory.",
+ "products": [
+  {
+   "brand": "Minimalist",
+   "name": "10% Niacinamide Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "2% Salicylic Acid Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "10% Vitamin C Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "0.3% Retinol Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "2% Alpha Arbutin Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "2% Hyaluronic Acid Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "SPF 50 PA++++ Sunscreen",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "25% AHA + 2% BHA Peeling Solution",
+   "category": "treatment",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Minimalist",
+   "name": "10% Vitamin B5 Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "1% Hyaluronic Sunscreen Aqua Gel SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "2% Salicylic Acid Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "10% Niacinamide Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "1% Salicylic Acid Gel Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "10% Vitamin C Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "2% Kojic Acid Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "The Derma Co",
+   "name": "30% AHA + 2% BHA Peeling Solution",
+   "category": "treatment",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Vitamin C + E Super Bright Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Vitamin C + E Super Bright Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Watermelon Cooling Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Barrier Repair Hydrating Gentle Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Ceramides & Hyaluronic Hydrating Face Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Dot & Key",
+   "name": "Cica + Niacinamide Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Plum",
+   "name": "Green Tea Pore Cleansing Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Plum",
+   "name": "Green Tea Alcohol-Free Toner",
+   "category": "toner",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Plum",
+   "name": "Green Tea Renewed Clarity Night Gel",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Plum",
+   "name": "10% Niacinamide Face Serum with Rice Water",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Plum",
+   "name": "15% Vitamin C Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Plum",
+   "name": "E-Luminence Deep Moisturising Creme",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Mamaearth",
+   "name": "Vitamin C Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Mamaearth",
+   "name": "Ubtan Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Mamaearth",
+   "name": "Tea Tree Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Mamaearth",
+   "name": "Rice Water Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Mamaearth",
+   "name": "Vitamin C Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Mamaearth",
+   "name": "Ultra Light Indian Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Mamaearth",
+   "name": "Vitamin C Daily Glow Face Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "Daily Duet Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "Dewy Finish Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "Matte Finish Sunscreen SPF 70",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "C for Yourself Vitamin C Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Foxtale",
+   "name": "Ceramide Supercream Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Re'equil",
+   "name": "Oxybenzone and OMC Free Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Re'equil",
+   "name": "Ultra Matte Dry Touch Sunscreen Gel SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Re'equil",
+   "name": "Sheer Zinc Tinted Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Re'equil",
+   "name": "Ceramide & Hyaluronic Acid Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Re'equil",
+   "name": "Oil Free Mattifying Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Re'equil",
+   "name": "Fruit AHA Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Deconstruct",
+   "name": "Gel Sunscreen SPF 55",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Deconstruct",
+   "name": "10% Vitamin C Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Deconstruct",
+   "name": "10% Niacinamide Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Deconstruct",
+   "name": "Oil Control Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Deconstruct",
+   "name": "Gentle Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pilgrim",
+   "name": "French Red Vine Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pilgrim",
+   "name": "10% Vitamin C Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pilgrim",
+   "name": "10% Niacinamide Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pilgrim",
+   "name": "Volcanic Lava Ash Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pilgrim",
+   "name": "Hyaluronic Acid Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Cetaphil",
+   "name": "Gentle Skin Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Cetaphil",
+   "name": "Oily Skin Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Cetaphil",
+   "name": "Moisturising Lotion",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Cetaphil",
+   "name": "Moisturising Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Cetaphil",
+   "name": "Brightening Day Protection Cream SPF 15",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Cetaphil",
+   "name": "Sun SPF 50+ Light Gel",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Cetaphil",
+   "name": "DAM Daily Advance Ultra Hydrating Lotion",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sebamed",
+   "name": "Clear Face Cleansing Foam",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sebamed",
+   "name": "Liquid Face & Body Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sebamed",
+   "name": "Clear Face Care Gel",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sebamed",
+   "name": "Moisturising Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sebamed",
+   "name": "Sun Care Multi Protect Sunscreen SPF 50+",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Bioderma",
+   "name": "Sensibio H2O Micellar Water",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Bioderma",
+   "name": "Sébium H2O Micellar Water",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Bioderma",
+   "name": "Sébium Foaming Gel",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Bioderma",
+   "name": "Photoderm Max Aquafluide SPF 50+",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Bioderma",
+   "name": "Atoderm Intensive Baume",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Bioderma",
+   "name": "Hydrabio Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "La Roche-Posay",
+   "name": "Effaclar Purifying Foaming Gel",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "La Roche-Posay",
+   "name": "Effaclar Duo+",
+   "category": "treatment",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "La Roche-Posay",
+   "name": "Anthelios UVMune 400 Invisible Fluid SPF 50+",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "La Roche-Posay",
+   "name": "Cicaplast Baume B5+",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "La Roche-Posay",
+   "name": "Toleriane Double Repair Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "La Roche-Posay",
+   "name": "Toleriane Hydrating Gentle Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Neutrogena",
+   "name": "Oil-Free Acne Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Neutrogena",
+   "name": "Deep Clean Facial Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Neutrogena",
+   "name": "Hydro Boost Water Gel",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Neutrogena",
+   "name": "Ultra Sheer Dry-Touch Sunblock SPF 50+",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Neutrogena",
+   "name": "Hydro Boost Cleansing Gel",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Simple",
+   "name": "Kind to Skin Refreshing Facial Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Simple",
+   "name": "Kind to Skin Moisturising Facial Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Simple",
+   "name": "Kind to Skin Hydrating Light Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Simple",
+   "name": "Kind to Skin Micellar Cleansing Water",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Simple",
+   "name": "Kind to Skin Soothing Facial Toner",
+   "category": "toner",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Lakmé",
+   "name": "Sun Expert SPF 50 PA+++ Ultra Matte Lotion",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Lakmé",
+   "name": "Peach Milk Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Lakmé",
+   "name": "Blush & Glow Strawberry Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Lakmé",
+   "name": "9 to 5 Vitamin C+ Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pond's",
+   "name": "Super Light Gel Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pond's",
+   "name": "Pure Detox Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pond's",
+   "name": "Bright Beauty Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pond's",
+   "name": "Light Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Pond's",
+   "name": "Moisturising Cold Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Himalaya",
+   "name": "Purifying Neem Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Himalaya",
+   "name": "Purifying Neem Face Pack",
+   "category": "mask",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Himalaya",
+   "name": "Nourishing Skin Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Himalaya",
+   "name": "Oil Clear Lemon Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Himalaya",
+   "name": "Moisturizing Aloe Vera Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Himalaya",
+   "name": "Under Eye Cream",
+   "category": "eye_cream",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Biotique",
+   "name": "Bio Morning Nectar Flawless Skin Lotion",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Biotique",
+   "name": "Bio Cucumber Pore Tightening Toner",
+   "category": "toner",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Biotique",
+   "name": "Bio Honey Gel Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Biotique",
+   "name": "Bio Sandalwood Sunscreen Lotion",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Biotique",
+   "name": "Bio Papaya Scrub Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Kama Ayurveda",
+   "name": "Kumkumadi Miraculous Beauty Fluid",
+   "category": "face_oil",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Kama Ayurveda",
+   "name": "Pure Rose Water",
+   "category": "toner",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Kama Ayurveda",
+   "name": "Rose Jasmine Face Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Kama Ayurveda",
+   "name": "Eladi Hydrating Ayurvedic Face Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Kama Ayurveda",
+   "name": "Natural Sun Protection",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Forest Essentials",
+   "name": "Delicate Facial Cleanser Mashobra Honey, Lemon & Rosewater",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Forest Essentials",
+   "name": "Soundarya Radiance Cream with 24K Gold",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Forest Essentials",
+   "name": "Facial Tonic Mist Pure Rosewater",
+   "category": "toner",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Forest Essentials",
+   "name": "Light Day Lotion Lavender & Neroli",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Forest Essentials",
+   "name": "Kumkumadi Facial Oil",
+   "category": "face_oil",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Shadow SPF 50+ Gel",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Shadow SPF 50+ Cream",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Shadow Tinted Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Shadow A-Gel SPF 30",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Salyzap Daily Face Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "FCL 2% Salicylic Acid + 6% Glycolic Acid Alpha Beta Acne Gel",
+   "category": "treatment",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Fixderma",
+   "name": "Nigrifix Cream",
+   "category": "treatment",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Episoft",
+   "name": "AC Moisturiser with Sunscreen SPF 30",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Episoft",
+   "name": "AC SPF 50+ Hydrating Sunscreen",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Episoft",
+   "name": "Cleansing Lotion",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Episoft",
+   "name": "OC Cleansing Gel",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Ahaglow",
+   "name": "Advanced Skin Rejuvenating Face Wash Gel",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Ahaglow",
+   "name": "S Foaming Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Ahaglow",
+   "name": "Acne Control Moisturising Gel",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sesderma",
+   "name": "C-Vit Liposomal Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sesderma",
+   "name": "C-Vit Moisturising Facial Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sesderma",
+   "name": "Azelac RU Liposomal Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sesderma",
+   "name": "Hidraderm Hyal Facial Cream",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sesderma",
+   "name": "Hidraderm Hyal Liposomal Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Sesderma",
+   "name": "Salises Foamy Soap-Free Cream",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Bare Anatomy",
+   "name": "2% Salicylic Acid Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Conscious Chemist",
+   "name": "Sun Drink Hybrid Gel Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Conscious Chemist",
+   "name": "Berry Bright Niacinamide Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Conscious Chemist",
+   "name": "Daily Dissolve Ultra Light Oil Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Conscious Chemist",
+   "name": "Berry Bright Face Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Conscious Chemist",
+   "name": "Flashfix Gentle Exfoliating Face Cleanser",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Conscious Chemist",
+   "name": "The Defender Retinol Night Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Earth Rhythm",
+   "name": "Ultra Defence Hybrid Sun Fluid SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Earth Rhythm",
+   "name": "Ultra Defence Mineral Sun Fluid SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Earth Rhythm",
+   "name": "Aqua Surge Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Earth Rhythm",
+   "name": "Oil Control Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Earth Rhythm",
+   "name": "10% Vitamin C Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Earth Rhythm",
+   "name": "Moisture Punch Hyaluronic Acid Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Aqualogica",
+   "name": "Glow+ Dewy Sunscreen SPF 50+",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Aqualogica",
+   "name": "Hydrate+ Dewy Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Aqualogica",
+   "name": "Detan+ Dewy Sunscreen SPF 50+",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Aqualogica",
+   "name": "Glow+ Smoothie Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Aqualogica",
+   "name": "Detan+ Smoothie Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Aqualogica",
+   "name": "Glow+ Oil Free Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Suganda",
+   "name": "Total Defence Sunscreen SPF 50",
+   "category": "sunscreen",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Suganda",
+   "name": "Squalane Cleansing Oil",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Suganda",
+   "name": "Centella Green Tea Face Wash",
+   "category": "cleanser",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Suganda",
+   "name": "5% Niacinamide Face Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Suganda",
+   "name": "5% Lactic Acid Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Suganda",
+   "name": "Hyaluronic Acid Serum",
+   "category": "serum",
+   "ingredients_status": "missing"
+  },
+  {
+   "brand": "Suganda",
+   "name": "Soothing Ceramide Barrier Repair Moisturiser",
+   "category": "moisturiser",
+   "ingredients_status": "missing"
+  }
+ ]
+}

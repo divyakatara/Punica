@@ -7,68 +7,14 @@ import { Skeleton } from '../ui/Feedback.jsx';
 import Input from '../ui/Input.jsx';
 import Modal from '../ui/Modal.jsx';
 import { useToast } from '../ui/Toast.jsx';
+import AddIngredients from './AddIngredients.jsx';
+import BarcodeField, { isBarcode } from './BarcodeField.jsx';
 import IngredientList from './IngredientList.jsx';
+import { CommunityNote, SuggestCorrection } from './ProductNotes.jsx';
+import SearchTab from './SearchTab.jsx';
 
 const TABS = [['search', 'Search'], ['scan', 'Scan label'], ['type', 'Type it in']];
-const BLANK = { name: '', brand: '', category: 'other', ingredients_text: '', source: 'manual' };
-
-function SearchTab({ onPick, onTypeInstead }) {
-  const [query, setQuery] = useState('');
-  const [state, setState] = useState({ loading: false, response: null, error: '' });
-
-  async function search(event) {
-    event.preventDefault();
-    if (query.trim().length < 2) return;
-    setState({ loading: true, response: null, error: '' });
-    try {
-      setState({ loading: false, response: await api.get(`/products/search?q=${encodeURIComponent(query.trim())}`), error: '' });
-    } catch (error) {
-      setState({ loading: false, response: null, error: error.message });
-    }
-  }
-
-  const { loading, response, error } = state;
-  return (
-    <div className="stack">
-      <form className="row" onSubmit={search}>
-        <input className="text-input search-input" aria-label="Product or brand name" placeholder="Product or brand…"
-          value={query} onChange={(e) => setQuery(e.target.value)} />
-        <Button type="submit" size="small" loading={loading}>Search</Button>
-      </form>
-      <p className="muted">Results come from Open Beauty Facts, a community database. Check them against your label.</p>
-      {loading && <Skeleton lines={4} label="Searching" />}
-      {error && <p className="field__error" role="alert">{error}</p>}
-      {response?.message && <p className="conflict">{response.message}</p>}
-      {response && response.results.length === 0 && (
-        <p className="muted">
-          Nothing found. <button type="button" className="link-button" onClick={() => onTypeInstead({ name: query })}>Type it in instead</button>
-        </p>
-      )}
-      <ul className="results">
-        {response?.results.map((product) => (
-          <li key={product.id}>
-            <span>
-              <strong>{product.name}</strong>
-              <small>{product.brand}</small>
-              {!product.has_ingredients && (
-                <span className="badge badge--gold">No ingredient data</span>
-              )}
-            </span>
-            <span className="row">
-              {!product.has_ingredients && (
-                <Button variant="ghost" size="small"
-                  onClick={() => onTypeInstead({ name: product.name, brand: product.brand ?? '', category: product.category })}>
-                  Add ingredients
-                </Button>
-              )}
-              <Button variant="secondary" size="small" onClick={() => onPick(product)}>Choose</Button>
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+const BLANK = { name: '', brand: '', category: 'other', ingredients_text: '', source: 'manual', barcode: '' };
 
 function ScanTab({ onRead }) {
   const [busy, setBusy] = useState(false);
@@ -104,11 +50,11 @@ function ScanTab({ onRead }) {
   );
 }
 
-function ProductForm({ initial, scan, busy, onSubmit }) {
+function ProductForm({ initial, scan, busy, onSubmit, onPick }) {
   const [form, setForm] = useState({ ...BLANK, ...initial });
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
   return (
-    <form className="stack" onSubmit={(e) => { e.preventDefault(); onSubmit(form); }}>
+    <form className="stack" onSubmit={(e) => { e.preventDefault(); onSubmit({ ...form, barcode: form.barcode || null }); }}>
       {scan?.is_sample && (
         <p className="conflict conflict--high" role="alert">
           <strong>Sample text, not your label.</strong> No AI provider is set up, so this is a demo list. Replace it with
@@ -123,9 +69,15 @@ function ProductForm({ initial, scan, busy, onSubmit }) {
           {CATEGORIES.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </Input>
       </div>
+      {!scan && (
+        <BarcodeField value={form.barcode} onPick={onPick}
+          onChange={(barcode) => setForm((f) => ({ ...f, barcode }))} />
+      )}
       <Input label="Ingredients" as="textarea" rows={5} maxLength={6000} value={form.ingredients_text}
         onChange={set('ingredients_text')} hint="Paste or type the list, separated by commas." />
-      <Button type="submit" block loading={busy} disabled={!form.name.trim()}>
+      <p className="muted">Products you add join Punica's shared catalog so others can find them. Your name is never shown.</p>
+      <Button type="submit" block loading={busy}
+        disabled={!form.name.trim() || Boolean(form.barcode && !isBarcode(form.barcode))}>
         {scan ? 'This looks right — continue' : 'Continue'}
       </Button>
     </form>
@@ -145,6 +97,7 @@ function ShelfDetails({ product, busy, onBack, onAdd }) {
       });
     }}>
       <h3>{product.name}</h3>
+      <CommunityNote product={product} />
       <IngredientList ingredients={product.ingredients} />
       <div className="grid grid--2">
         <Input label="Opened on (optional)" type="date" max={toISODate()} value={details.opened_on}
@@ -174,6 +127,7 @@ export default function AddProduct({ open, onClose, onAdded }) {
   const [draft, setDraft] = useState(null); // prefill for the typed form
   const [scan, setScan] = useState(null);
   const [product, setProduct] = useState(null);
+  const [skipped, setSkipped] = useState(false);
   const [busy, setBusy] = useState(false);
 
   function reset() {
@@ -181,6 +135,7 @@ export default function AddProduct({ open, onClose, onAdded }) {
     setDraft(null);
     setScan(null);
     setProduct(null);
+    setSkipped(false);
   }
   function close() {
     reset();
@@ -191,6 +146,7 @@ export default function AddProduct({ open, onClose, onAdded }) {
     setScan(null);
     setDraft(null);
     setProduct(null);
+    setSkipped(false);
   }
 
   async function run(action) {
@@ -212,8 +168,19 @@ export default function AddProduct({ open, onClose, onAdded }) {
 
   return (
     <Modal open={open} title="Add a product" onClose={close}>
-      {product ? (
-        <ShelfDetails product={product} busy={busy} onBack={() => setProduct(null)} onAdd={add} />
+      {product && !product.has_ingredients && !skipped ? (
+        <>
+          <h3>{[product.brand, product.name].filter(Boolean).join(' ')}</h3>
+          <AddIngredients product={product} onSaved={setProduct}>
+            <Button variant="ghost" onClick={() => setSkipped(true)}>Add without them</Button>
+            <Button variant="ghost" onClick={() => setProduct(null)}>Back</Button>
+          </AddIngredients>
+        </>
+      ) : product ? (
+        <>
+          <ShelfDetails product={product} busy={busy} onBack={() => switchTab(tab)} onAdd={add} />
+          {product.has_ingredients && <SuggestCorrection key={product.id} product={product} />}
+        </>
       ) : (
         <>
           <div className="tabs" role="tablist" aria-label="Ways to add a product">
@@ -226,10 +193,10 @@ export default function AddProduct({ open, onClose, onAdded }) {
           )}
           {tab === 'scan' && !scan && <ScanTab onRead={setScan} />}
           {tab === 'scan' && scan && (
-            <ProductForm scan={scan} busy={busy} onSubmit={create}
+            <ProductForm scan={scan} busy={busy} onSubmit={create} onPick={setProduct}
               initial={{ ingredients_text: scan.extracted_text, source: 'label_scan' }} />
           )}
-          {tab === 'type' && <ProductForm initial={draft} busy={busy} onSubmit={create} />}
+          {tab === 'type' && <ProductForm initial={draft} busy={busy} onSubmit={create} onPick={setProduct} />}
         </>
       )}
     </Modal>

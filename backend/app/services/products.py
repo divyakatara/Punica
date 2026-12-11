@@ -21,7 +21,8 @@ def product_out(product: Product, user: User) -> ProductOut:
         out.allergy_match = matches_dislike(link.ingredient, user.allergies)
         ingredients.append(out)
     return ProductOut(id=product.id, name=product.name, brand=product.brand, category=product.category,
-                      source=product.source, ingredients=ingredients, has_ingredients=bool(ingredients))
+                      source=product.source, ingredients=ingredients, has_ingredients=bool(ingredients),
+                      community=product.shared and not product.verified and product.source in ("manual", "label_scan"))
 
 
 def shelf_entry_out(entry: UserProduct, user: User) -> ShelfEntryOut:

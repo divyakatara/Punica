@@ -1,6 +1,7 @@
 """Ingredient and product records."""
 
 import json
+import re
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -10,6 +11,7 @@ from app.models import Ingredient, Product, ProductIngredient
 from app.services.ingredient_normalizer import build_lookup, label_name, normalize
 
 SEED_FILE = DATA_DIR / "ingredients_seed.json"
+STARTER_FILE = DATA_DIR / "india_starter_catalog.json"
 
 
 def load_seed() -> list[dict]:
@@ -51,3 +53,23 @@ def set_ingredients(db: Session, product: Product, text: str) -> list[str]:
         links.append(ProductIngredient(ingredient=ingredient, position=position))
     product.ingredient_links = links
     return unknown
+
+
+def load_starter_catalog() -> list[dict]:
+    return json.loads(STARTER_FILE.read_text(encoding="utf-8"))["products"]
+
+
+def seed_starter_catalog(db: Session) -> int:
+    """Add the names-only Indian starter products. Never touches ones already there."""
+    existing = set(db.scalars(select(Product.external_id).where(Product.external_id.like("in:%"))))
+    added = 0
+    for entry in load_starter_catalog():
+        slug = re.sub(r"[^a-z0-9]+", "-", f"{entry['brand']} {entry['name']}".lower()).strip("-")
+        external_id = f"in:{slug}"[:80]
+        if external_id not in existing:
+            db.add(Product(name=entry["name"], brand=entry["brand"], category=entry["category"], source="starter",
+                           external_id=external_id, shared=True, country="IN"))
+            existing.add(external_id)
+            added += 1
+    db.commit()
+    return added

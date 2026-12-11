@@ -70,7 +70,7 @@ def bob(client):
 
 def shelve(db, user_id, name="Serum"):
     """Put a bare product on a user's shelf and return its id."""
-    product = Product(name=name, source="manual", created_by_user_id=user_id)
+    product = Product(name=name, source="manual", contributed_by=user_id)
     db.add(product)
     db.flush()
     db.add(UserProduct(user_id=user_id, product_id=product.id))

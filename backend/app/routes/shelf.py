@@ -6,6 +6,7 @@ from app.deps import CurrentUser, DbSession, local_today
 from app.errors import ApiError
 from app.models import Product, UserProduct
 from app.schemas.products import ShelfAddIn, ShelfEntryOut, ShelfUpdateIn
+from app.services.community import visible_to
 from app.services.products import shelf_entry_out
 
 router = APIRouter(prefix="/shelf", tags=["shelf"])
@@ -28,14 +29,15 @@ def list_shelf(user: CurrentUser, db: DbSession):
 
 @router.post("", response_model=ShelfEntryOut, status_code=201)
 def add_to_shelf(body: ShelfAddIn, user: CurrentUser, db: DbSession):
-    product = db.get(Product, body.product_id)
-    if product is None or product.created_by_user_id not in (None, user.id):
+    product = db.scalar(select(Product).where(Product.id == body.product_id, visible_to(user.id)))
+    if product is None:
         raise ApiError(404, "not_found", "We couldn't find that product.")
     entry = UserProduct(
         user_id=user.id, product=product, opened_on=body.opened_on, expiry_months=body.expiry_months,
         is_patch_test=body.patch_test, started_on=local_today(user),
     )
     db.add(entry)
+    product.times_added = Product.times_added + 1
     try:
         db.commit()
     except IntegrityError:

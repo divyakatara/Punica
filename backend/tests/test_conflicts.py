@@ -47,7 +47,7 @@ def test_real_ingredient_names_are_detected_through_the_api(client, alice, db):
     seed_ingredients(db)
     ids = []
     for name, text in [("Night serum", "Aqua, Retinol, Squalane"), ("Toner", "Water, Glycolic Acid")]:
-        product = Product(name=name, source="manual", created_by_user_id=user_id)
+        product = Product(name=name, source="manual", contributed_by=user_id)
         db.add(product)
         set_ingredients(db, product, text)
         db.flush()

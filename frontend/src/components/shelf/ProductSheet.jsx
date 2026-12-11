@@ -8,7 +8,9 @@ import { ChipGroup } from '../ui/Chips.jsx';
 import Input from '../ui/Input.jsx';
 import Modal from '../ui/Modal.jsx';
 import { useToast } from '../ui/Toast.jsx';
+import AddIngredients from './AddIngredients.jsx';
 import IngredientList from './IngredientList.jsx';
+import { CommunityNote, SuggestCorrection } from './ProductNotes.jsx';
 
 const STATUSES = [
   { value: 'active', label: 'In use' }, { value: 'paused', label: 'Paused' }, { value: 'finished', label: 'Finished' },
@@ -68,7 +70,15 @@ export default function ProductSheet({ entry, onClose, onChange, onRemove }) {
       )}
 
       <h3>Ingredients</h3>
-      <IngredientList ingredients={product.ingredients} />
+      <CommunityNote product={product} />
+      {product.has_ingredients ? (
+        <>
+          <IngredientList ingredients={product.ingredients} />
+          <SuggestCorrection key={product.id} product={product} />
+        </>
+      ) : (
+        <AddIngredients key={product.id} product={product} onSaved={(saved) => onChange({ ...entry, product: saved })} />
+      )}
 
       {confirming ? (
         <div className="row">

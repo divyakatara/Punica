@@ -41,7 +41,7 @@ ROUTINE = {
 def _wipe(db: Session) -> None:
     user = db.scalar(select(User).where(User.email == EMAIL))
     if user:
-        db.execute(delete(Product).where(Product.created_by_user_id == user.id))
+        db.execute(delete(Product).where(Product.contributed_by == user.id, Product.shared.is_(False)))
         db.delete(user)
         db.commit()
         db.expunge_all()  # the database cascaded the rows; forget the cached objects too
@@ -64,7 +64,7 @@ def seed_demo(db: Session, seed: int = DEMO_SEED) -> User:
     products: dict[str, Product] = {}
     for name in ROUTINE:
         category, text = catalogue[name]
-        product = Product(name=name, brand="Demo", category=category, source="manual", created_by_user_id=user.id)
+        product = Product(name=name, brand="Demo", category=category, source="manual", contributed_by=user.id)
         db.add(product)
         set_ingredients(db, product, text)
         db.flush()
