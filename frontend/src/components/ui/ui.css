@@ -26,7 +26,7 @@
 button:disabled { opacity: 0.55; cursor: not-allowed; transform: none !important; }
 .button--small { min-height: 2.35rem; padding: 0.5rem 0.9rem; font-size: 0.88rem; }
 .button--block { width: 100%; }
-.link-button { border: 0; background: none; color: var(--hibiscus-deep); font-weight: 700; padding: 0 0.35rem; text-decoration: underline; }
+.link-button { display: inline-flex; align-items: center; min-height: 1.75rem; min-width: 1.75rem; border: 0; background: none; color: var(--hibiscus-deep); font-weight: 700; padding: 0 0.35rem; text-decoration: underline; }
 .icon-button { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: var(--petal); color: var(--bark); font-size: 1.3rem; }
 
 :focus-visible { outline: 3px solid var(--hibiscus-deep); outline-offset: 2px; }

@@ -22,6 +22,7 @@
   /* — Accents — */
   --gold:            #D4A853;
   --leaf:            #5E8A5E;
+  --leaf-text:       #4A734A; /* leaf is for fills; this one passes contrast as text */
 
   /* — UI — */
   --radius-sm:       8px;

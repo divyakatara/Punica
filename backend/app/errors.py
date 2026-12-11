@@ -5,6 +5,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 logger = logging.getLogger("punica")
@@ -36,6 +37,11 @@ def register_error_handlers(app: FastAPI) -> None:
             for err in exc.errors()
         ]
         return _response(422, "validation_error", "Some fields need another look.", fields=fields)
+
+    @app.exception_handler(IntegrityError)
+    async def conflicting_write(_: Request, exc: IntegrityError):
+        logger.warning("Conflicting write: %s", exc.orig)
+        return _response(409, "conflict", "That was already being saved. Please try again.")
 
     @app.exception_handler(Exception)
     async def unexpected_error(_: Request, exc: Exception):

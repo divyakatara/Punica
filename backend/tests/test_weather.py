@@ -1,7 +1,8 @@
 import httpx
 import pytest
 
-from app.models import DailyLog
+from app.deps import local_today
+from app.models import DailyLog, User, WeatherCache
 from app.services import weather
 
 FORECAST = {"daily": {"uv_index_max": [8.2], "temperature_2m_max": [31.0], "relative_humidity_2m_mean": [30]}}
@@ -95,3 +96,23 @@ def test_city_search(client, alice, open_meteo):
 def test_mild_day_gets_one_calm_tip():
     assert len(weather.tips_for({"uv_index": 2, "humidity": 55, "us_aqi": 40})) == 1
     assert len(weather.tips_for({})) == 1
+
+
+def test_two_requests_at_once_do_not_clash(client, alice, session_factory, open_meteo, monkeypatch):
+    """Another request saves today's row while this one is still waiting on the weather API."""
+    headers, user_id = alice
+    set_city(client, headers)
+    real_fetch = weather.fetch_day
+
+    def fetch_while_someone_else_saves(lat, lon):
+        readings = real_fetch(lat, lon)
+        with session_factory() as other:
+            user = other.get(User, user_id)
+            other.add(WeatherCache(user_id=user_id, local_date=local_today(user),
+                                   payload={"location": None, "readings": readings}))
+            other.commit()
+        return readings
+
+    monkeypatch.setattr(weather, "fetch_day", fetch_while_someone_else_saves)
+    response = client.get("/weather/today", headers=headers)
+    assert response.status_code == 200 and response.json()["uv_index"] == 8.2

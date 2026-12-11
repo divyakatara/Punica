@@ -1,7 +1,10 @@
 from datetime import timedelta
 
+from sqlalchemy.exc import IntegrityError
+
 from app.models import DailyLog, RoutineEvent, TriggerFinding
 from app.models.common import utcnow
+from app.services.triggers import store
 from tests.conftest import shelve
 
 CREAM_DAYS = {t for t in range(60) if (t * 7) % 11 < 3}
@@ -87,3 +90,21 @@ def test_demo_user_shows_both_planted_patterns(client, db):
     token = client.post("/auth/login", json={"email": EMAIL, "password": PASSWORD}).json()["access_token"]
     body = client.get("/insights/triggers", headers={"Authorization": f"Bearer {token}"}).json()
     assert {(f["label"], f["lag_days"]) for f in body["triggers"]} >= {("Cocoa Night Cream", 2), ("eating dairy", 1)}
+
+
+def test_recompute_survives_a_simultaneous_insert(client, alice, db, session_factory, monkeypatch):
+    headers, user_id = alice
+    seed_history(db, user_id)
+    real_save, calls = store._save, []
+
+    def save_after_a_rival(session, uid, analysis):
+        if not calls:
+            calls.append(1)
+            with session_factory() as other:
+                real_save(other, uid, analysis)
+            raise IntegrityError("insert", {}, Exception("UNIQUE constraint failed"))
+        real_save(session, uid, analysis)
+
+    monkeypatch.setattr(store, "_save", save_after_a_rival)
+    response = client.post("/insights/recompute", headers=headers)
+    assert response.status_code == 200 and response.json()["triggers"][0]["label"] == "Night Cream"

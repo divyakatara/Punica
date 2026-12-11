@@ -103,7 +103,7 @@
   border-color: var(--hibiscus-light);
 }
 .ob-text-input::placeholder {
-  color: var(--bark-light);
+  color: var(--bark-mid);
 }
 
 /* ── Options grid ── */

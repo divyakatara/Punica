@@ -3,6 +3,7 @@
 from datetime import date, timedelta
 
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, selectinload
 
 from app.models import DailyLog, Product, ProductIngredient, RoutineEvent, TriggerFinding
@@ -55,6 +56,15 @@ def load_history(db: Session, user_id: int, today: date) -> History:
 def recompute(db: Session, user_id: int, today: date) -> Analysis:
     """Run the engine and save its findings, keeping the user's earlier verdicts."""
     analysis = analyze(load_history(db, user_id, today))
+    try:
+        _save(db, user_id, analysis)
+    except IntegrityError:
+        db.rollback()  # a simultaneous recompute inserted first; update its rows instead
+        _save(db, user_id, analysis)
+    return analysis
+
+
+def _save(db: Session, user_id: int, analysis: Analysis) -> None:
     rows = {(r.factor_type, r.factor_key): r for r in db.scalars(
         select(TriggerFinding).where(TriggerFinding.user_id == user_id))}
     for row in rows.values():
@@ -73,7 +83,6 @@ def recompute(db: Session, user_id: int, today: date) -> Analysis:
         row.evidence = evidence.to_dict(finding, analysis.flare_days)
         row.is_current, row.computed_at = True, now
     db.commit()
-    return analysis
 
 
 def visible_findings(db: Session, user_id: int) -> list[TriggerFinding]:

@@ -111,3 +111,8 @@
 .places small { color: var(--bark-mid); }
 .nav-icon-link { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--bark-mid); }
 .nav-icon-link.active { background: var(--petal); color: var(--hibiscus-deep); }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .app-main .grid > .card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+  .app-main .grid > .card:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+}

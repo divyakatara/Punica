@@ -1,5 +1,6 @@
 import React from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import AppShell from './components/layout/AppShell.jsx';
 import { ErrorState, Skeleton } from './components/ui/Feedback.jsx';
 import { ToastProvider } from './components/ui/Toast.jsx';
@@ -41,33 +42,35 @@ function RequireUser({ onboarded }) {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ToastProvider>
-        <Routes>
-          <Route element={<SessionGate />}>
-            <Route path="/" element={<Landing />} />
-            <Route element={<PublicOnly />}>
-              <Route path="/login" element={<Login />} />
-              <Route path="/signup" element={<Signup />} />
-            </Route>
-            <Route element={<RequireUser onboarded={false} />}>
-              <Route path="/onboarding" element={<Onboarding />} />
-            </Route>
-            <Route element={<RequireUser onboarded />}>
-              <Route element={<AppShell />}>
-                <Route path="/dashboard" element={<Dashboard />} />
-                <Route path="/check-in" element={<CheckIn />} />
-                <Route path="/routine" element={<Routine />} />
-                <Route path="/shelf" element={<Shelf />} />
-                <Route path="/insights" element={<Insights />} />
-                <Route path="/settings" element={<Settings />} />
-                <Route path="/chat" element={<Chat />} />
+    <MotionConfig reducedMotion="user">
+      <AuthProvider>
+        <ToastProvider>
+          <Routes>
+            <Route element={<SessionGate />}>
+              <Route path="/" element={<Landing />} />
+              <Route element={<PublicOnly />}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/signup" element={<Signup />} />
               </Route>
+              <Route element={<RequireUser onboarded={false} />}>
+                <Route path="/onboarding" element={<Onboarding />} />
+              </Route>
+              <Route element={<RequireUser onboarded />}>
+                <Route element={<AppShell />}>
+                  <Route path="/dashboard" element={<Dashboard />} />
+                  <Route path="/check-in" element={<CheckIn />} />
+                  <Route path="/routine" element={<Routine />} />
+                  <Route path="/shelf" element={<Shelf />} />
+                  <Route path="/insights" element={<Insights />} />
+                  <Route path="/settings" element={<Settings />} />
+                  <Route path="/chat" element={<Chat />} />
+                </Route>
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </ToastProvider>
-    </AuthProvider>
+          </Routes>
+        </ToastProvider>
+      </AuthProvider>
+    </MotionConfig>
   );
 }

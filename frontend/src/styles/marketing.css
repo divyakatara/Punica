@@ -115,7 +115,7 @@
 }
 
 .phone-top strong {
-  color: var(--leaf);
+  color: var(--leaf-text);
 }
 
 .routine-card,
@@ -153,7 +153,7 @@
 }
 
 .step-pill--done {
-  color: var(--leaf);
+  color: var(--leaf-text);
   background: rgba(94, 138, 94, 0.12);
   border-color: rgba(94, 138, 94, 0.22);
 }
@@ -164,7 +164,7 @@
 }
 
 .insight-card span {
-  color: var(--leaf);
+  color: var(--leaf-text);
   font-weight: 800;
 }
 

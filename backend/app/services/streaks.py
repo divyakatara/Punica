@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 from sqlalchemy import delete, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import DailyLog, RoutineEvent, StreakFreeze, User
@@ -72,5 +73,8 @@ def refresh_streak(db: Session, user: User, today: date) -> StreakState:
         db.execute(delete(StreakFreeze).where(StreakFreeze.user_id == user.id))
         db.add_all(StreakFreeze(user_id=user.id, local_date_used=d) for d in state.freeze_dates)
         user.streak_freeze_balance = state.freezes
-        db.commit()
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()  # a simultaneous request stored the same freezes
     return state

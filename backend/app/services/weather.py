@@ -5,6 +5,7 @@ from datetime import date
 
 import httpx
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import User, WeatherCache
@@ -85,15 +86,18 @@ def today_for(db: Session, user: User, today: date) -> dict:
     cached = db.scalar(select(WeatherCache).where(
         WeatherCache.user_id == user.id, WeatherCache.local_date == today))
     here = [round(user.lat, 3), round(user.lon, 3)]
-    if cached is None or cached.payload.get("location") != here:
-        readings = fetch_day(user.lat, user.lon)
+    if cached is not None and cached.payload.get("location") == here:
+        return cached.payload["readings"]
+
+    readings = fetch_day(user.lat, user.lon)
+    try:
+        get_or_create_log(db, user.id, today).weather_snapshot = readings
         if cached is None:
             cached = WeatherCache(user_id=user.id, local_date=today)
             db.add(cached)
-        cached.payload = {"location": here, "readings": readings}
-        get_or_create_log(db, user.id, today).weather_snapshot = readings
-        # A missing air reading is not cached, so a later visit tries again.
-        if readings["us_aqi"] is None:
-            cached.payload = {"location": None, "readings": readings}
+        # A missing air reading is not marked as cached, so a later visit tries again.
+        cached.payload = {"location": here if readings["us_aqi"] is not None else None, "readings": readings}
         db.commit()
-    return cached.payload["readings"]
+    except IntegrityError:
+        db.rollback()  # a simultaneous request saved the same day first
+    return readings
