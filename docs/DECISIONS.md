@@ -28,3 +28,12 @@ Choices made during the unattended build, with reasons.
 | 22 | The label parser drops everything before "INGREDIENTS:" and "(Code F.I.L. …)" batch codes. | OCR and database text often include marketing copy that would otherwise become fake ingredients. |
 | 23 | Removing a product from the shelf keeps its past routine logs. | Deleting history would silently change what the trigger engine learns from. |
 | 24 | A scanned label only fills an editable text box; nothing is saved until the user confirms. Sample text from the mock provider is marked as not being their label. | OCR errors, and demo text, must not enter someone's data unnoticed. |
+| 25 | A day with no routine logged is "unknown exposure", not "unused". | Treating gaps as non-use would invent evidence. |
+| 26 | Factors with identical histories are reported as one group (a product, with its ingredients listed). | No method can separate ingredients that only ever occur together; naming one would be guessing. |
+| 27 | A finding must pass both Benjamini–Hochberg (q = 0.35) and a rotation-based permutation test (≤ 0.50). The permutation value sets the confidence label. | Hundreds of correlated tests and streaky flares make a plain posterior threshold flag most users who have no trigger. Compared in `docs/BENCHMARK.md`. |
+| 28 | Thresholds were chosen on simulator seed 11 and reported on seed 4242. | Reporting on the tuning data would overstate performance. |
+| 29 | The regression layer is kept although the ablation shows almost no detection gain. | The brief asks for it, it provides adjusted effect sizes, and the benchmark says so openly. |
+| 30 | Low-confidence findings are shown, labelled "a hunch". | Hiding them halves what the app can surface; the label is calibrated (see the benchmark table). |
+| 31 | A factor listed as a suspect is never also listed as a helper. | One factor can look both ways at different lags, which is contradictory to show. |
+| 32 | The Case Files page recomputes on each visit. | Takes well under a second per user and avoids a scheduler. |
+| 33 | The demo data uses a seed picked so both planted patterns surface (10 of seeds 1–15 did). | A demo should demonstrate; accuracy claims come only from the benchmark. |

@@ -5,11 +5,12 @@ import PageHeader from '../components/layout/PageHeader.jsx';
 import StreakPomegranate from '../components/StreakPomegranate.jsx';
 import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
-import { ErrorState, Skeleton } from '../components/ui/Feedback.jsx';
+import { DisclaimerNote, ErrorState, Skeleton } from '../components/ui/Feedback.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { affirmationFor } from '../data/affirmations.js';
 import { useAsync } from '../hooks/useAsync.js';
 import { formatDay, toISODate } from '../utils/dates.js';
+import { CONFIDENCE, sentenceCase } from '../utils/insights.js';
 import { stepsForSlot } from '../utils/routine.js';
 
 function greeting(hour = new Date().getHours()) {
@@ -18,13 +19,14 @@ function greeting(hour = new Date().getHours()) {
 }
 
 async function loadToday(date) {
-  const [streak, logs, shelf, routine] = await Promise.all([
+  const [streak, logs, shelf, routine, insights] = await Promise.all([
     api.get('/streak'),
     api.get(`/logs?start=${date}&end=${date}`),
     api.get('/shelf'),
     api.get(`/routine/${date}`),
+    api.get('/insights/triggers'),
   ]);
-  return { streak, log: logs[0], shelf, routine };
+  return { streak, log: logs[0], shelf, routine, insights };
 }
 
 function StreakCard({ streak }) {
@@ -76,6 +78,26 @@ function RoutineCard({ shelf, routine }) {
   );
 }
 
+function PatternsCard({ insights }) {
+  const [top] = insights.triggers;
+  let title = 'Keep logging';
+  let text = `${insights.logged_days} of ${insights.days_needed} days logged. Patterns need about two weeks.`;
+  if (insights.ready) {
+    title = top ? sentenceCase(top.label) : 'Take a look';
+    text = top ? top.sentence : 'Open your case files to run a fresh look at your logs.';
+  }
+  return (
+    <Card label="Your patterns" title={title}>
+      <div className="stack">
+        <p className="muted">{text}</p>
+        {top && <p className="muted">{CONFIDENCE[top.confidence].label}. A pattern, not a diagnosis.</p>}
+        <Button variant="secondary" to="/insights">Open case files</Button>
+        {top && <DisclaimerNote />}
+      </div>
+    </Card>
+  );
+}
+
 export default function Dashboard() {
   const { user } = useAuth();
   const today = toISODate();
@@ -117,9 +139,7 @@ export default function Dashboard() {
             <p className="muted">UV, humidity and air quality, with a tip or two.</p>
           </Card>
 
-          <Card label="Your patterns" title="Coming soon">
-            <p className="muted">After about two weeks of logging, Punica looks for what tends to come before flare-ups.</p>
-          </Card>
+          <PatternsCard insights={data.insights} />
         </div>
       )}
     </>

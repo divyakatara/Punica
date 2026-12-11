@@ -1,0 +1,23 @@
+.case { height: 100%; }
+.case--confirmed { border-color: var(--hibiscus); box-shadow: 0 0 0 2px var(--hibiscus-pale), var(--shadow-card); }
+.case__also { font-size: 0.85rem; }
+
+.timeline { margin: 0; display: grid; gap: 0.5rem; }
+.timeline__days { display: grid; grid-template-columns: repeat(auto-fill, minmax(0.8rem, 1fr)); gap: 0.35rem 0.1rem; padding: 0.6rem; border-radius: var(--radius-md); background: #fff; }
+.timeline__day { display: grid; justify-items: center; gap: 2px; }
+.timeline i, .timeline b { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; }
+/* A pomegranate: round fruit with a small crown. */
+.timeline__flare { position: relative; background: var(--hibiscus-deep); }
+.timeline__flare::before { content: ''; position: absolute; left: 50%; top: -3px; width: 5px; height: 4px; transform: translateX(-50%); background: var(--hibiscus-deep); clip-path: polygon(0 0, 25% 60%, 50% 0, 75% 60%, 100% 0, 85% 100%, 15% 100%); }
+.timeline__noflare { visibility: hidden; }
+.timeline__on { background: var(--leaf); }
+.timeline__off { background: #ece3df; }
+.timeline__unknown { border: 1px dashed #b9a7a2; }
+.timeline figcaption { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.75rem; color: var(--bark-mid); }
+.timeline figcaption span { display: inline-flex; align-items: center; gap: 0.3rem; }
+
+.ring { width: 8.5rem; height: 8.5rem; }
+.ring circle { fill: none; stroke-width: 11; }
+.ring__track { stroke: var(--hibiscus-pale); }
+.ring__fill { stroke: var(--hibiscus); stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset 0.8s ease; }
+.ring text { font: 700 1.35rem var(--font-body, inherit); fill: var(--bark); text-anchor: middle; dominant-baseline: central; }
