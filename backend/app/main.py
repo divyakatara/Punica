@@ -10,10 +10,10 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import get_settings
 from app.db import SessionLocal
 from app.errors import register_error_handlers
-from app.routes import auth, insights, logs, products, profile, routine, shelf, streak
+from app.routes import auth, insights, logs, products, profile, routine, shelf, streak, weather
 from app.services.catalog import seed_ingredients
 
-ROUTERS = [auth.router, profile.router, logs.router, routine.router, streak.router, shelf.router, products.router, insights.router]
+ROUTERS = [auth.router, profile.router, logs.router, routine.router, streak.router, shelf.router, products.router, insights.router, weather.router]
 
 
 @asynccontextmanager

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
 import Button from '../ui/Button.jsx';
+import Icon from './Icon.jsx';
 import { NAV_ITEMS } from './navigation.js';
 
 export default function AppNavbar() {
@@ -27,7 +28,12 @@ export default function AppNavbar() {
 
       <div className="nav-actions">
         {signedIn ? (
-          <Button variant="ghost" size="small" onClick={handleLogout}>Log out</Button>
+          <>
+            <NavLink className="nav-icon-link" to="/settings" aria-label="Settings" title="Settings">
+              <Icon name="settings" />
+            </NavLink>
+            <Button variant="ghost" size="small" onClick={handleLogout}>Log out</Button>
+          </>
         ) : (
           <>
             <Button variant="ghost" size="small" to="/login">Log in</Button>

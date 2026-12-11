@@ -97,3 +97,17 @@
 /* — Confetti — */
 .confetti { position: fixed; z-index: 40; left: 50%; top: 55%; pointer-events: none; }
 .confetti span { position: absolute; border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; }
+
+/* — Weather and settings — */
+.readings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; margin: 0; }
+.readings div { padding: 0.55rem 0.7rem; border-radius: var(--radius-md); background: #fff; }
+.readings dt { font-size: 0.72rem; color: var(--bark-mid); }
+.readings dd { margin: 0; font-size: 1.35rem; font-weight: 700; }
+.readings__source { font-size: 0.72rem; }
+.tips { padding-left: 1.1rem; display: grid; gap: 0.35rem; line-height: 1.45; }
+.city-input { flex: 1; width: auto; min-width: 0; }
+.places { list-style: none; display: grid; gap: 0.35rem; }
+.places button { width: 100%; display: grid; text-align: left; padding: 0.55rem 0.8rem; border-radius: var(--radius-md); border: 1px solid var(--hibiscus-pale); background: #fff; color: var(--bark); }
+.places small { color: var(--bark-mid); }
+.nav-icon-link { display: inline-grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--bark-mid); }
+.nav-icon-link.active { background: var(--petal); color: var(--hibiscus-deep); }

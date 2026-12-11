@@ -37,3 +37,6 @@ Choices made during the unattended build, with reasons.
 | 31 | A factor listed as a suspect is never also listed as a helper. | One factor can look both ways at different lags, which is contradictory to show. |
 | 32 | The Case Files page recomputes on each visit. | Takes well under a second per user and avoids a scheduler. |
 | 33 | The demo data uses a seed picked so both planted patterns surface (10 of seeds 1–15 did). | A demo should demonstrate; accuracy claims come only from the benchmark. |
+| 34 | Weather uses the day's maximum UV and temperature and mean humidity, not the reading at the moment of the visit. | A 7 a.m. reading would call every day low-UV, and the trigger engine needs a per-day value. |
+| 35 | Location comes only from a city the user picks; the device's location is never requested. | Less personal data, and city-level weather is enough. |
+| 36 | Weather with a missing air-quality reading is shown but not cached. | The next visit can fill it in. |

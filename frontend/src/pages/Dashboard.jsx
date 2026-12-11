@@ -3,6 +3,7 @@ import { api } from '../api/client.js';
 import ConflictList from '../components/ConflictList.jsx';
 import PageHeader from '../components/layout/PageHeader.jsx';
 import StreakPomegranate from '../components/StreakPomegranate.jsx';
+import WeatherCard from '../components/WeatherCard.jsx';
 import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
 import { DisclaimerNote, ErrorState, Skeleton } from '../components/ui/Feedback.jsx';
@@ -135,9 +136,7 @@ export default function Dashboard() {
             <p className="quote">{affirmationFor(today)}</p>
           </Card>
 
-          <Card label="Skin weather" title="Coming soon">
-            <p className="muted">UV, humidity and air quality, with a tip or two.</p>
-          </Card>
+          <WeatherCard />
 
           <PatternsCard insights={data.insights} />
         </div>
