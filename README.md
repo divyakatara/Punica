@@ -10,15 +10,22 @@ It spots patterns. It does not diagnose, and it never claims that one thing caus
 
 - **Case Files**: ranked suspects with the delay ("2 days after"), the evidence behind them, a day-by-day
   timeline, a confidence label, and "That's it / Not it" feedback. "Helpers" are listed separately.
-- **Shelf**: add products by search (Open Beauty Facts), label photo or typing. Ingredients are
-  normalised, allergies flagged, expiry tracked, and new products can start as a 7-day patch test.
+- **Shelf**: add products by search, label photo, barcode number or typing. Ingredients are
+  normalised, things your skin dislikes are flagged, expiry is tracked, and new products can start as a
+  7-day patch test. Jars hold liquid that runs down as the product nears its date.
+- **Shared catalog**: what users add becomes searchable for everyone (never who added it), marked as
+  community data until verified, with suggested corrections. Fuzzy search as you type, plus a starter
+  list of 166 products sold in India (names only; ingredients come from real labels).
+- **Expiry reminders**: a bell in the app, browser notifications and Web Push at 30 days, 7 days and
+  expiry, at most once each. Installable as a basic app (PWA).
 - **Daily check-in**: skin, a tappable face map, stress, sleep, food, cycle and environment. Anything
   skipped is stored as "not logged", never as "no".
 - **Routine**: morning and evening checklists with gentle warnings about ingredients that clash.
 - **Skin weather**: UV, humidity and air quality for your city, with a tip or two.
 - **Ask Punica**: a chat that answers from your own shelf, logs and patterns, with a rule-based
   safety check for urgent symptoms.
-- Streaks with freezes, for the motivation.
+- Streaks with freezes, counted in pomegranate seeds. Onboarding accepts several skin types and your
+  own concerns and dislikes. Animations respect your reduced-motion setting.
 
 ## How trigger detection works
 
@@ -81,6 +88,7 @@ flowchart LR
   TRIG --> DB
   API -- products --> OBF
   API -- weather --> OM
+  API -- reminders --> PUSH[Browser push services]
 ```
 
 The engine itself is pure Python over plain data classes; only
@@ -91,7 +99,8 @@ real logs and on simulated users.
 
 **Frontend:** React 18, Vite 5, React Router 6, Framer Motion, plain CSS with design tokens.
 **Backend:** Python 3.13, FastAPI, SQLAlchemy 2, Alembic, Pydantic 2, Argon2 password hashing, JWT.
-**Data:** NumPy, SciPy, scikit-learn, RapidFuzz. **Tests:** pytest (external services mocked).
+**Data:** NumPy, SciPy, scikit-learn, RapidFuzz.
+**Reminders:** pywebpush, APScheduler, a service worker. **Tests:** pytest (external services mocked).
 
 ## Run it locally (Windows PowerShell)
 
@@ -106,6 +115,7 @@ pip install -r requirements.txt
 Copy-Item .env.example .env        # then set JWT_SECRET (see the comment in the file)
 alembic upgrade head
 python -m scripts.seed_demo_user   # optional demo account
+python -m scripts.generate_vapid_keys  # optional, for push reminders
 uvicorn app.main:app --reload      # http://127.0.0.1:8000 (API docs at /docs)
 
 # 2. Frontend, in a second terminal
@@ -136,10 +146,16 @@ Set in `backend/.env`. Everything works without any key.
 | `AI_PROVIDER` | `mock` | `mock`, `gemini` or `anthropic` |
 | `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | empty | For `AI_PROVIDER=anthropic` |
 | `GEMINI_API_KEY`, `GEMINI_MODEL` | empty | For `AI_PROVIDER=gemini` |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | empty | Push reminders; make them with the script above |
+| `VAPID_SUBJECT` | empty | Contact for push services, `mailto:…`. Use a real one before going live |
+| `SCHEDULER_ENABLED` | `true` | Whether this process sends the scheduled reminders |
 
 The frontend reads `VITE_API_URL` (default `http://127.0.0.1:8000`).
 
 With `mock`, chat replies and label scans are clearly marked samples.
+
+Without VAPID keys, notifications only appear while Punica is open. Push also needs HTTPS anywhere
+other than `localhost`, and on iPhone the app must be added to the home screen first.
 
 ## Screenshots
 
@@ -160,6 +176,8 @@ _To be added._
 - Local use only: no rate limiting, password reset or email verification, and the login token is kept
   in the browser's local storage.
 - The chat safety check is keyword based and will miss some phrasings.
+- The shared catalog has no moderation yet: anyone signed up can add a product name others will see.
+- Push reminders are sent by a job inside the API process, so they need it running.
 
 ## Medical disclaimer
 
