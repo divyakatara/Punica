@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import JSON, DateTime, String
+from sqlalchemy import JSON, DateTime, String, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.db import Base
@@ -26,5 +26,6 @@ class User(Base):
     lat: Mapped[float | None]
     lon: Mapped[float | None]
 
+    reminders_enabled: Mapped[bool] = mapped_column(default=False, server_default=false(), nullable=False)
     streak_freeze_balance: Mapped[int] = mapped_column(default=0, nullable=False)
     created_at: Mapped[datetime] = timestamp_column()

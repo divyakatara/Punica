@@ -2,7 +2,7 @@ import os
 
 # Set before the app is imported so tests never read a developer's real settings.
 os.environ.update(DATABASE_URL="sqlite://", JWT_SECRET="test-secret-that-is-long-enough-for-hs256-signing",
-                  AI_PROVIDER="mock")
+                  AI_PROVIDER="mock", VAPID_PUBLIC_KEY="", VAPID_PRIVATE_KEY="", SCHEDULER_ENABLED="false")
 
 import httpx
 import pytest

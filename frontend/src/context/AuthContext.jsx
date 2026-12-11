@@ -1,5 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { api, setUnauthorizedHandler, tokenStore } from '../api/client.js';
+import { unsubscribeBrowser } from '../utils/notifications.js';
 
 const AuthContext = createContext(null);
 
@@ -9,6 +10,8 @@ export function AuthProvider({ children }) {
   const [attempt, setAttempt] = useState(0);
 
   const logout = useCallback(() => {
+    // The next person on this browser must not get this account's product names.
+    unsubscribeBrowser().catch(() => {});
     tokenStore.clear();
     setUser(null);
     setStatus('anonymous');

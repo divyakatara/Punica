@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import CityPicker from '../components/CityPicker.jsx';
 import PageHeader from '../components/layout/PageHeader.jsx';
+import ReminderSettings from '../components/ReminderSettings.jsx';
 import Button from '../components/ui/Button.jsx';
 import Card from '../components/ui/Card.jsx';
 import ChoicePicker from '../components/ui/ChoicePicker.jsx';
@@ -61,21 +62,24 @@ export default function Settings() {
           </form>
         </Card>
 
-        <Card label="Skin weather" title={user.city || 'No city yet'}>
-          <div className="stack">
-            <p className="muted">
-              Only the city you choose is used, to look up UV, humidity and air quality. Punica never asks for
-              your device location.
-            </p>
-            <CityPicker onPick={(p) => save({ city: p.name, lat: p.lat, lon: p.lon }, `Weather set to ${p.name}`)} />
-            {user.city && (
-              <Button variant="ghost" size="small"
-                onClick={() => save({ city: null, lat: null, lon: null }, 'City removed')}>
-                Remove city
-              </Button>
-            )}
-          </div>
-        </Card>
+        <div className="stack">
+          <ReminderSettings />
+          <Card label="Skin weather" title={user.city || 'No city yet'}>
+            <div className="stack">
+              <p className="muted">
+                Only the city you choose is used, to look up UV, humidity and air quality. Punica never asks for
+                your device location.
+              </p>
+              <CityPicker onPick={(p) => save({ city: p.name, lat: p.lat, lon: p.lon }, `Weather set to ${p.name}`)} />
+              {user.city && (
+                <Button variant="ghost" size="small"
+                  onClick={() => save({ city: null, lat: null, lon: null }, 'City removed')}>
+                  Remove city
+                </Button>
+              )}
+            </div>
+          </Card>
+        </div>
       </div>
     </>
   );

@@ -26,6 +26,16 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     anthropic_model: str = ""
 
+    # Web Push. Without these, reminders only show while the app is open.
+    vapid_public_key: str = ""
+    vapid_private_key: str = ""
+    vapid_subject: str = ""
+    scheduler_enabled: bool = True
+
+    @property
+    def push_configured(self) -> bool:
+        return bool(self.vapid_public_key and self.vapid_private_key and self.vapid_subject)
+
 
 @lru_cache
 def get_settings() -> Settings:

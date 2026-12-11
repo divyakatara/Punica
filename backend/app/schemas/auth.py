@@ -26,6 +26,7 @@ class UserOut(Out):
     lat: float | None
     lon: float | None
     onboarded: bool = False
+    reminders_enabled: bool = False
 
     @classmethod
     def from_user(cls, user) -> "UserOut":

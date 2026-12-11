@@ -10,10 +10,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.config import get_settings
 from app.db import SessionLocal
 from app.errors import register_error_handlers
-from app.routes import auth, chat, insights, logs, products, profile, routine, shelf, streak, weather
+from app.routes import auth, chat, insights, logs, products, profile, reminders, routine, shelf, streak, weather
+from app.scheduler import start_scheduler
 from app.services.catalog import seed_ingredients, seed_starter_catalog
 
-ROUTERS = [auth.router, profile.router, logs.router, routine.router, streak.router, shelf.router, products.router, insights.router, weather.router, chat.router]
+ROUTERS = [auth.router, profile.router, logs.router, routine.router, streak.router, shelf.router, products.router, insights.router, weather.router, chat.router, reminders.router]
 
 
 @asynccontextmanager
@@ -24,7 +25,10 @@ async def lifespan(_: FastAPI):
             seed_starter_catalog(db)
     except SQLAlchemyError:
         logging.getLogger("punica").warning("Database not ready. Run: alembic upgrade head")
+    scheduler = start_scheduler(get_settings())
     yield
+    if scheduler:
+        scheduler.shutdown(wait=False)
 
 
 def create_app() -> FastAPI:

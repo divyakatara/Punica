@@ -20,5 +20,8 @@ tzdata==2026.6
 numpy==2.5.5
 scipy==1.18.1
 scikit-learn==1.10.0
+# Reminders
+pywebpush==2.5.0
+APScheduler==3.11.3
 # Tests
 pytest==9.2.0

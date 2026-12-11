@@ -4,6 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import Button from '../ui/Button.jsx';
 import Icon from './Icon.jsx';
 import { NAV_ITEMS } from './navigation.js';
+import NotificationBell from './NotificationBell.jsx';
 
 export default function AppNavbar() {
   const navigate = useNavigate();
@@ -29,6 +30,7 @@ export default function AppNavbar() {
       <div className="nav-actions">
         {signedIn ? (
           <>
+            <NotificationBell />
             <NavLink className="nav-icon-link" to="/settings" aria-label="Settings" title="Settings">
               <Icon name="settings" />
             </NavLink>

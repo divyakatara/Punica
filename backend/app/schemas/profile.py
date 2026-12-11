@@ -23,6 +23,7 @@ class ProfileIn(Strict):
     lat: float | None = Field(default=None, ge=-90, le=90)
     lon: float | None = Field(default=None, ge=-180, le=180)
     onboarded: bool | None = None
+    reminders_enabled: bool | None = None
 
     @field_validator("skin_types", "allergies")
     @classmethod
