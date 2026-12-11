@@ -38,8 +38,13 @@ def test_skin_type_becomes_a_list_and_back(tmp_path):
     rows(url, INSERT_USER.format(id=1, skin="'oily'"))
     rows(url, INSERT_USER.format(id=2, skin="NULL"))
 
+    # A user's history must survive: rebuilding `users` on SQLite once cascaded it all away.
+    rows(url, "INSERT INTO daily_logs (id, user_id, local_date, updated_at) VALUES (1, 1, '2026-01-01', '2026-01-01')")
+
     migrate(url, "0002")
+    assert rows(url, "SELECT COUNT(*) FROM daily_logs")[0][0] == 1
     assert [json.loads(r[0]) for r in rows(url, "SELECT skin_types FROM users ORDER BY id")] == [["oily"], []]
 
     migrate(url, "0001", down=True)
+    assert rows(url, "SELECT COUNT(*) FROM daily_logs")[0][0] == 1
     assert [r[0] for r in rows(url, "SELECT skin_type FROM users ORDER BY id")] == ["oily", None]

@@ -20,11 +20,11 @@ class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING_CONVENTION)
 
 
-def make_engine(url: str, **kwargs) -> Engine:
+def make_engine(url: str, *, foreign_keys: bool = True, **kwargs) -> Engine:
     if url.startswith("sqlite"):
         kwargs.setdefault("connect_args", {"check_same_thread": False})
     engine = create_engine(url, **kwargs)
-    if url.startswith("sqlite"):
+    if url.startswith("sqlite") and foreign_keys:
         # SQLite ignores foreign keys unless asked.
         @event.listens_for(engine, "connect")
         def _enable_foreign_keys(connection, _record):
