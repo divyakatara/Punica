@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext.jsx';
+import Logo from '../brand/Logo.jsx';
 import Button from '../ui/Button.jsx';
 import Icon from './Icon.jsx';
 import { NAV_ITEMS } from './navigation.js';
@@ -19,7 +20,7 @@ export default function AppNavbar() {
   return (
     <header className="site-nav">
       <Link className="brand-mark" to={signedIn ? '/dashboard' : '/'}>
-        <span className="brand-icon" aria-hidden="true">P</span>
+        <Logo />
         <span>Punica</span>
       </Link>
 

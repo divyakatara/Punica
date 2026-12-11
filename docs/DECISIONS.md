@@ -67,3 +67,7 @@ Choices made during the unattended build, with reasons.
 | 61 | Logging out unsubscribes the browser from push. | The next person on a shared browser must not receive product names. |
 | 62 | The service worker caches nothing. | It exists for notifications and installability; caching risks serving a stale app. Offline use is not a goal yet. |
 | 63 | Local VAPID keys were generated into `backend/.env`; `VAPID_SUBJECT` is a placeholder. | The spec asked for local keys. A real contact address is the owner's to set, and needed before going live. |
+| 64 | Up to 14 seeds are drawn one by one; larger counts show a five-seed cluster with the number. The big streak fruit holds 30 seeds and stays full after that. | Past about two weeks, individual seeds stop being countable. The number is always written too, so seeds are decorative for screen readers. |
+| 65 | The logo, favicon and app icons share one set of shapes. App icons are PNGs rendered from `favicon.svg` and committed. | One mark everywhere. PNGs are needed for install prompts. |
+| 66 | A jar's liquid level is the share of its after-opening period left; with no date it sits at 70%. Jars fade only within 30 days, and no further than 65%. | An empty or full jar would imply a date Punica doesn't know. The fade must stay readable. |
+| 67 | **Bug fixed:** soft background shapes made phone pages wider than the screen. | The phone zoomed out to fit them. The browser check had missed it; it now compares against the device width. |

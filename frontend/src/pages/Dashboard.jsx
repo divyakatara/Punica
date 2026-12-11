@@ -1,7 +1,9 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { api } from '../api/client.js';
+import SeedCount from '../components/brand/SeedCount.jsx';
 import ConflictList from '../components/ConflictList.jsx';
-import PageHeader from '../components/layout/PageHeader.jsx';
+import Hero from '../components/dashboard/Hero.jsx';
 import StreakPomegranate from '../components/StreakPomegranate.jsx';
 import WeatherCard from '../components/WeatherCard.jsx';
 import Button from '../components/ui/Button.jsx';
@@ -13,6 +15,12 @@ import { useAsync } from '../hooks/useAsync.js';
 import { formatDay, toISODate } from '../utils/dates.js';
 import { CONFIDENCE, sentenceCase } from '../utils/insights.js';
 import { stepsForSlot } from '../utils/routine.js';
+import '../styles/dashboard.css';
+
+const STAGGER = { show: { transition: { staggerChildren: 0.08 } } };
+const RISE = { hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } };
+/** Props that place a card in the bento grid and let it join the staggered entrance. */
+const tile = (name) => ({ as: motion.section, variants: RISE, className: `bento__${name}` });
 
 function greeting(hour = new Date().getHours()) {
   if (hour < 12) return 'Good morning';
@@ -36,18 +44,26 @@ function StreakCard({ streak }) {
   else if (streak.current === 0 && !streak.active_today) message = 'Log something today to plant your first seed.';
 
   return (
-    <Card label="Streak" accent>
-      <div className="streak">
+    <Card label="Streak" accent {...tile('streak')}>
+      <div className="streak-hero">
         <StreakPomegranate days={streak.current} />
-        <div>
-          <p className="stat">{streak.current}</p>
-          <p className="muted">{streak.current === 1 ? 'day' : 'days'} · best {streak.longest}</p>
-        </div>
+        <p className="streak-hero__count">
+          <span className="stat">{streak.current}</span>
+          <span className="muted">{streak.current === 1 ? 'day' : 'days'} in a row</span>
+        </p>
+        <SeedCount value={streak.current} />
+        <p className="muted">{message}</p>
+        <ul className="streak-hero__facts">
+          <li>
+            Best {streak.longest}
+            <SeedCount value={streak.longest} size={9} />
+          </li>
+          <li title="One freeze for every 7-day streak, up to 2. Used automatically on a missed day.">
+            ❄️ {streak.freezes} streak {streak.freezes === 1 ? 'freeze' : 'freezes'}
+            <SeedCount value={streak.freezes} total={2} size={9} />
+          </li>
+        </ul>
       </div>
-      <p className="muted">{message}</p>
-      <p className="muted" title="One freeze for every 7-day streak, up to 2. Used automatically on a missed day.">
-        ❄️ {streak.freezes} streak {streak.freezes === 1 ? 'freeze' : 'freezes'}
-      </p>
     </Card>
   );
 }
@@ -61,15 +77,15 @@ function RoutineCard({ shelf, routine }) {
   const empty = slots.every((s) => s.total === 0);
 
   return (
-    <Card label="Today's routine">
+    <Card label="Today's routine" {...tile('routine')}>
       <div className="stack">
         {empty && <p className="muted">Add products to your shelf to build a routine.</p>}
         {!empty && slots.map((s) => (
           <div key={s.key}>
             <div className="row row--between"><strong>{s.label}</strong><span className="muted">{s.done}/{s.total}</span></div>
-            <div className="progress" role="progressbar" aria-label={`${s.label} routine`} aria-valuemin={0}
+            <div className="routine-seeds" role="progressbar" aria-label={`${s.label} routine`} aria-valuemin={0}
               aria-valuemax={s.total} aria-valuenow={s.done}>
-              <span style={{ width: `${s.total ? (s.done / s.total) * 100 : 0}%` }} />
+              {s.total > 0 && <SeedCount value={s.done} total={s.total} size={13} />}
             </div>
           </div>
         ))}
@@ -88,9 +104,10 @@ function PatternsCard({ insights }) {
     text = top ? top.sentence : 'Open your case files to run a fresh look at your logs.';
   }
   return (
-    <Card label="Your patterns" title={title}>
+    <Card label="Your patterns" title={title} {...tile('patterns')}>
       <div className="stack">
         <p className="muted">{text}</p>
+        {!insights.ready && <SeedCount value={insights.logged_days} total={insights.days_needed} />}
         {top && <p className="muted">{CONFIDENCE[top.confidence].label}. A pattern, not a diagnosis.</p>}
         <Button variant="secondary" to="/insights">Open case files</Button>
         {top && <DisclaimerNote />}
@@ -105,15 +122,18 @@ export default function Dashboard() {
   const { data, error, reload } = useAsync(() => loadToday(today), [today]);
 
   return (
-    <>
-      <PageHeader eyebrow={formatDay(today)} title={`${greeting()}, ${user.name || 'lovely'}.`} />
+    <div className="dashboard">
+      <span className="blob blob--petal" aria-hidden="true" />
+      <span className="blob blob--leaf" aria-hidden="true" />
+      <span className="blob blob--cream" aria-hidden="true" />
+      <Hero eyebrow={formatDay(today)} title={`${greeting()}, ${user.name || 'lovely'}.`} />
       {error && <ErrorState error={error} onRetry={reload} />}
       {!data && !error && <Skeleton lines={6} />}
       {data && (
-        <div className="grid grid--2 grid--3">
+        <motion.div className="bento" variants={STAGGER} initial="hidden" animate="show">
           <StreakCard streak={data.streak} />
 
-          <Card label="Daily check-in" title={data.log?.checked_in_at ? 'Checked in ✓' : 'How is your skin?'}>
+          <Card label="Daily check-in" title={data.log?.checked_in_at ? 'Checked in ✓' : 'How is your skin?'} {...tile('checkin')}>
             <div className="stack">
               <p className="muted">
                 {data.log?.checked_in_at ? 'Noted for today. You can still add to it.' : 'Under a minute, and it feeds your patterns.'}
@@ -124,23 +144,23 @@ export default function Dashboard() {
             </div>
           </Card>
 
+          <Card label="Today's seed of thought" {...tile('quote')}>
+            <p className="quote">{affirmationFor(today)}</p>
+          </Card>
+
           <RoutineCard shelf={data.shelf} routine={data.routine} />
 
           {data.routine.conflicts.length > 0 && (
-            <Card label="Gentle heads-up">
+            <Card label="Gentle heads-up" {...tile('wide')}>
               <ConflictList conflicts={data.routine.conflicts} />
             </Card>
           )}
 
-          <Card label="Today's seed of thought">
-            <p className="quote">{affirmationFor(today)}</p>
-          </Card>
-
-          <WeatherCard />
+          <WeatherCard {...tile('weather')} />
 
           <PatternsCard insights={data.insights} />
-        </div>
+        </motion.div>
       )}
-    </>
+    </div>
   );
 }

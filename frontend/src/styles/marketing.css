@@ -26,19 +26,6 @@
   color: var(--bark);
 }
 
-.brand-icon {
-  width: 2.15rem;
-  height: 2.15rem;
-  display: inline-grid;
-  place-items: center;
-  border-radius: 50%;
-  color: white;
-  background: linear-gradient(135deg, var(--hibiscus), var(--hibiscus-deep));
-  box-shadow: var(--shadow-soft);
-  font-family: var(--font-body);
-  font-weight: 700;
-}
-
 .nav-links,
 .nav-actions,
 .hero-actions {

@@ -1,6 +1,7 @@
 import React from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { api } from '../api/client.js';
+import SeedCount from '../components/brand/SeedCount.jsx';
 import CaseCard from '../components/insights/CaseCard.jsx';
 import ProgressRing from '../components/insights/ProgressRing.jsx';
 import PageHeader from '../components/layout/PageHeader.jsx';
@@ -16,6 +17,7 @@ function NotReady({ data }) {
     <Card>
       <div className="empty-state">
         <ProgressRing value={data.logged_days} max={data.days_needed} />
+        <SeedCount value={data.logged_days} total={data.days_needed} />
         <h2>Keep logging — Punica needs ~2 weeks to spot patterns</h2>
         <p>Check in daily and tick your routine. Patterns become more reliable after two or three months.</p>
         <Button to="/check-in">Check in today</Button>
@@ -62,7 +64,9 @@ export default function Insights() {
 
       {data?.ready && (
         <>
-          <p className="muted">Based on {data.logged_days} logged days, {data.flare_days} of them flare days.</p>
+          <p className="muted">
+            <SeedCount value={data.logged_days} /> Based on {data.logged_days} logged days, {data.flare_days} of them flare days.
+          </p>
           {data.triggers.length > 0 ? list(data.triggers) : (
             <Card>
               <EmptyState icon="🔍" title="No clear suspects yet">

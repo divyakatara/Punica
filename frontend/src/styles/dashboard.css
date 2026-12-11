@@ -1,0 +1,69 @@
+/* The "Today" page: hero, soft blobs and a bento grid. Mobile first. */
+
+.dashboard { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+
+.blob { position: absolute; z-index: -1; pointer-events: none; filter: blur(30px); border-radius: 58% 42% 55% 45% / 48% 56% 44% 52%; }
+.blob--petal { top: 8rem; left: -3rem; width: 18rem; height: 16rem; background: rgba(247, 137, 158, 0.28); }
+.blob--leaf { top: 22rem; right: -2rem; width: 15rem; height: 17rem; background: rgba(94, 138, 94, 0.17); }
+.blob--cream { bottom: -2rem; left: 25%; width: 22rem; height: 13rem; background: rgba(247, 215, 190, 0.38); }
+
+.hero { position: relative; min-height: 8.5rem; display: flex; align-items: center; --px: 0; --py: 0; }
+.hero__text { position: relative; z-index: 1; max-width: calc(100% - 6.5rem); }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.05; margin-top: 0.35rem; overflow-wrap: anywhere; }
+.hero__branch { position: absolute; top: 0; right: -0.75rem; width: 8.5rem; height: auto; }
+.hero__drift { position: absolute; pointer-events: none; transform: translate(calc(var(--px) * var(--depth) * -2), calc(var(--py) * var(--depth) * -2)); transition: transform 0.25s ease-out; }
+.hero__float { display: block; animation: seed-float 5s ease-in-out infinite; opacity: 0.85; }
+@keyframes seed-float { 50% { transform: translateY(-7px) rotate(14deg); } }
+
+.bento { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.bento > .card { border-radius: 30px 20px 30px 20px; }
+.bento > .card:nth-child(even) { border-radius: 20px 32px 20px 32px; }
+.bento__quote { background: linear-gradient(135deg, #f1f6ee, #fff 70%); }
+.bento__weather { background: linear-gradient(160deg, #fff8ec, #fff 60%); }
+.bento__checkin { background: linear-gradient(150deg, #fff, var(--petal)); }
+
+@media (max-width: 719px) { .hero__drift--wide { display: none; } }
+@media (min-width: 720px) {
+  .hero__branch { width: 17rem; right: 0; top: -0.75rem; }
+  .hero { min-height: 10.5rem; }
+  .hero__text { max-width: 36rem; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento__streak, .bento__wide { grid-column: 1 / -1; }
+}
+@media (min-width: 1000px) {
+  .bento { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .bento__streak { grid-column: span 5; grid-row: span 2; }
+  .bento__checkin { grid-column: span 4; }
+  .bento__quote { grid-column: span 3; }
+  .bento__routine { grid-column: span 7; }
+  .bento__weather { grid-column: span 7; }
+  .bento__patterns { grid-column: span 5; }
+  .bento__wide { grid-column: 1 / -1; }
+}
+
+/* — Streak centrepiece — */
+.bento__streak { display: flex; flex-direction: column; background: radial-gradient(circle at 50% 35%, #fff 20%, var(--hibiscus-pale)); text-align: center; }
+.streak-hero { flex: 1; display: grid; align-content: center; justify-items: center; gap: 0.5rem; }
+.streak-fruit { width: min(100%, 17rem); height: auto; filter: drop-shadow(0 14px 22px rgba(181, 37, 74, 0.22)); }
+.streak-hero__count { display: flex; align-items: baseline; justify-content: center; gap: 0.4rem; }
+.streak-hero__count .stat { font-size: 3.4rem; }
+.streak-hero__facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; list-style: none; }
+.streak-hero__facts li { display: grid; justify-items: center; gap: 0.25rem; padding: 0.5rem 0.9rem; border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.8); color: var(--bark-mid); font-size: 0.85rem; }
+
+.routine-seeds { display: flex; min-height: 1.1rem; margin-top: 0.2rem; }
+
+/* — Seed bullets — */
+.dashboard .tips, .dashboard .conflicts { list-style: none; padding-left: 0; }
+.dashboard .tips li { position: relative; padding-left: 1.2rem; }
+.dashboard .tips li::before, .dashboard .card .mini-label::before {
+  content: ''; display: inline-block; width: 0.55rem; height: 0.7rem;
+  background: radial-gradient(circle at 35% 40%, #ffb3c4 0 12%, #c92c54 45%, #8e1b39);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+}
+.dashboard .tips li::before { position: absolute; left: 0; top: 0.4rem; }
+.dashboard .card .mini-label::before { margin-right: 0.4rem; vertical-align: -0.05rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__float { animation: none; }
+  .hero__drift { transform: none; }
+}

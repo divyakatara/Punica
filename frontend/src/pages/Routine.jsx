@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { api } from '../api/client.js';
+import SeedCount from '../components/brand/SeedCount.jsx';
 import ConflictList from '../components/ConflictList.jsx';
 import DateStrip from '../components/DateStrip.jsx';
 import PageHeader from '../components/layout/PageHeader.jsx';
@@ -15,8 +16,10 @@ import { stepsForSlot } from '../utils/routine.js';
 const SLOTS = [{ key: 'am', label: 'Morning', icon: '☀️' }, { key: 'pm', label: 'Evening', icon: '🌙' }];
 
 function SlotCard({ slot, steps, used, disabled, onToggle }) {
+  const done = steps.filter((s) => used.includes(s.product.id)).length;
   return (
-    <Card label={`${slot.icon} ${slot.label}`} title={`${steps.filter((s) => used.includes(s.product.id)).length} of ${steps.length} used`}>
+    <Card label={`${slot.icon} ${slot.label}`} title={`${done} of ${steps.length} used`}>
+      {steps.length > 0 && <SeedCount value={done} total={steps.length} size={14} />}
       <p className="muted">Listed thinnest to thickest — apply from the top down.</p>
       <div className="stack">
         {steps.map(({ product, is_patch_test: patch }) => (
