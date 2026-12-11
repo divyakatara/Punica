@@ -171,6 +171,22 @@ The same users, truncated.
   test alone raises more false alarms. A plain posterior threshold (the first version) showed
   something to most users who had no trigger at all.
 
+## Tried and not adopted
+
+All on the tuning seed (11), compared with the shipped settings (precision 0.47, recall 0.24,
+false alarms 17%).
+
+| Change aimed at better recall | Precision | Recall | False alarms | Why not |
+| --- | --- | --- | --- | --- |
+| Require 8 exposed and unexposed days (fewer tests) | 0.45 | 0.28 | 27% | Buys recall with false alarms |
+| Loosen false-discovery level to q = 0.5 | 0.45 | 0.27 | 24% | Same trade |
+| Second pass with explained flare days set aside | 0.48 | 0.25 | 17% | Gain too small for the complexity |
+| Stop folding overlapping findings | 0.46 | 0.26 | 17% | Shows near-duplicates to the user |
+| Drop the "any of 3 days" window | 0.46 | 0.26 | 20% | Little gain, and the window is part of the design (though exact-lag accuracy rose from 69% to 80%) |
+
+Recall appears limited by how much a few months of diary can say, more than by thresholds. Better
+signal (severity-weighted outcomes, pooling evidence across users) is the more promising direction.
+
 ## Limitations
 
 - The simulator and the engine were written by the same author and share assumptions (additive

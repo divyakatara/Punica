@@ -44,3 +44,5 @@ Choices made during the unattended build, with reasons.
 | 38 | A rule-based safety check runs on every chat message. Face or lip swelling and breathing trouble return a fixed urgent-care notice and the model is not called. | Safety advice must not depend on a model, or on there being a key. It is keyword matching and will miss phrasings; the system prompt is the second layer. |
 | 39 | Chat context omits name, email, city and free-text notes. | The assistant doesn't need them, and they would leave the server for a third-party API. |
 | 40 | The mock chat reply lists the patterns the real model would receive. | Makes the demo useful while being clearly labelled as not AI. |
+| 41 | Simultaneous writes of the same day (weather, insight recompute, streak freezes) are caught and resolved; any other becomes a 409, not a 500. | Found during the page sweep: two requests could both try to insert. |
+| 42 | After the build, a second recall improvement pass found no change worth adopting. | Every option traded false alarms for recall or added complexity for little gain; recorded in `docs/BENCHMARK.md`. |
