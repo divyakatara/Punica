@@ -1,5 +1,13 @@
 # Progress
 
+## Portfolio and deployment prep (13 December 2026)
+- [x] Repo hygiene: ignore rules checked; git history scanned, no secrets ever committed
+- [x] Deployment files: `render.yaml`, `frontend/vercel.json`, Postgres support, `ALLOWED_ORIGINS`,
+      demo seed script, [`DEPLOY.md`](DEPLOY.md)
+- [x] Screenshots and README
+- [ ] **Deploy it** (needs your accounts): follow [`DEPLOY.md`](DEPLOY.md), then put the link in
+      the README's "Live demo" line
+
 ## Round 2
 - [x] Onboarding: several skin types, custom concerns and dislikes, finale
 - [x] Indian products: shared catalog, 166-name starter list, fuzzy search, barcode lookup
@@ -42,13 +50,15 @@ cd d:\Projects\skincare_new\frontend; npm run dev
 `python -m scripts.seed_demo_user` from `backend` to bring it up to date.
 
 ## Verified
-- `pytest`: 210 passed. `npm run build` passes. Models match the migrations.
-- Headless Edge: every page at 375, 768 and 1280 px with no horizontal overflow, unnamed controls or
-  console errors; onboarding, core, shelf, catalog, reminders, design, insights, weather and chat flows.
-- Notifications actually shown by the browser, and a push subscription created with Edge's service.
-- Reduced motion stops the jar liquid, floating seeds and logo animation.
+- `pytest`: 213 passed and 1 skipped on SQLite; 214 passed on a local PostgreSQL 17.
+- `npm run build` passes. Models match the migrations on both databases.
+- Headless Edge against the app on PostgreSQL: core, shelf, catalog, reminders, insights, weather,
+  chat, onboarding and design flows, and a sweep of page widths, with no console errors.
+- The deployed-demo seed script against PostgreSQL (run twice; refuses SQLite and bad addresses).
 
 ## Not verified
+- **The actual deployment.** Nothing has run on Render, Supabase or Vercel, and the click-by-click
+  wording in `DEPLOY.md` may differ from what those sites show.
 - **A push actually arriving with the app closed.** The sending code is tested with only the network
   faked; no real push was sent.
 - Anthropic and Gemini against the real services; scanning a real label photo.
@@ -66,14 +76,13 @@ cd d:\Projects\skincare_new\frontend; npm run dev
 - Camera barcode scanning is not built; the number is typed.
 - Trigger recall is modest (0.24 on simulated users); see `docs/BENCHMARK.md`.
 - A dismissed finding cannot be restored. Time zone has no setting.
-- No password reset, account deletion or rate limiting: local use only.
+- No password reset, account deletion or rate limiting: not ready for real users.
+- On Render's free plan the service sleeps, so scheduled push reminders are not dependable.
+- The public demo account is shared: anyone can change its data. Re-seed it to reset.
 
 ## Next steps
-1. Add an AI key and try label scan on a real Indian label; that is what fills the starter catalog.
-2. Check one real push on your phone once deployed over HTTPS.
-3. Spot-check the starter names.
-4. Build moderation for the shared catalog before inviting anyone else.
-5. Add screenshots to the README.
-6. Before publishing the repository, decide whether `GLOWGUIDE_AUDIT.md` and
-   `backend/legacy_reference/` should be part of it.
-7. Deployment (Postgres, HTTPS, rate limiting).
+1. Deploy with [`DEPLOY.md`](DEPLOY.md) and add the live link to the README.
+2. Add an AI key and try label scan on a real Indian label; that is what fills the starter catalog.
+3. Check one real push on your phone once deployed.
+4. Spot-check the starter names.
+5. Add rate limiting and catalog moderation before inviting anyone else.
