@@ -177,8 +177,10 @@ API starts.
 
 ## Putting the code on GitHub
 
-Only needed if the `punica` repository doesn't exist yet. With the
-[GitHub CLI](https://cli.github.com) signed in (`gh auth status`):
+This is already done: the code is in the private repository
+<https://github.com/divyakatara/Punica>, and `git push` sends new commits there. The commands below are
+only for recreating it under another account. In that case, first run `git remote remove origin`.
+With the [GitHub CLI](https://cli.github.com) signed in to that account (`gh auth status`):
 
 ```powershell
 cd d:\Projects\skincare_new
