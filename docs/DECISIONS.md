@@ -71,3 +71,5 @@ Choices made during the unattended build, with reasons.
 | 65 | The logo, favicon and app icons share one set of shapes. App icons are PNGs rendered from `favicon.svg` and committed. | One mark everywhere. PNGs are needed for install prompts. |
 | 66 | A jar's liquid level is the share of its after-opening period left; with no date it sits at 70%. Jars fade only within 30 days, and no further than 65%. | An empty or full jar would imply a date Punica doesn't know. The fade must stay readable. |
 | 67 | **Bug fixed:** soft background shapes made phone pages wider than the screen. | The phone zoomed out to fit them. The browser check had missed it; it now compares against the device width. |
+| 68 | Before publishing: the audit moved to `docs/`, and `backend/legacy_reference/` was deleted. This replaces decisions 1 and 3. | The old code is not part of the product. The originals are untouched in the two source folders, and it remains in git history. |
+| 69 | Git history was scanned for secrets by pattern and by the actual values in local `.env` files: none found, so no keys were rotated. | The one match was an old `localhost` database address with no credentials. |

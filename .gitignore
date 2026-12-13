@@ -33,3 +33,13 @@ desktop.ini
 # Scratch
 .tmp/
 *.log
+
+# Backups
+backups/
+*.bak
+*.backup
+*.sql.gz
+*.dump
+
+# Local deployment state
+.vercel/
