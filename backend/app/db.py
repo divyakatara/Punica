@@ -1,4 +1,4 @@
-"""SQLAlchemy engine and session. Only DATABASE_URL changes to move to PostgreSQL."""
+"""SQLAlchemy engine and session. DATABASE_URL picks SQLite (local) or PostgreSQL (deployed)."""
 
 from collections.abc import Iterator
 
@@ -20,10 +20,36 @@ class Base(DeclarativeBase):
     metadata = MetaData(naming_convention=NAMING_CONVENTION)
 
 
+def normalize_url(url: str) -> str:
+    """Hosts hand out "postgres://" or "postgresql://"; both mean the psycopg 3 driver here."""
+    for prefix in ("postgres://", "postgresql://"):
+        if url.startswith(prefix):
+            return "postgresql+psycopg://" + url[len(prefix):]
+    return url
+
+
 def make_engine(url: str, *, foreign_keys: bool = True, **kwargs) -> Engine:
+    url = normalize_url(url)
+    postgres = url.startswith("postgresql")
     if url.startswith("sqlite"):
         kwargs.setdefault("connect_args", {"check_same_thread": False})
+    elif postgres:
+        # Hosted poolers drop idle connections and allow only a few. Unprepared statements also
+        # work through a transaction-mode pooler.
+        kwargs.setdefault("connect_args", {"prepare_threshold": None})
+        if "poolclass" not in kwargs:
+            kwargs.setdefault("pool_pre_ping", True)
+            kwargs.setdefault("pool_size", 3)
+            kwargs.setdefault("max_overflow", 5)
     engine = create_engine(url, **kwargs)
+    if postgres:
+        # Timestamps are compared as UTC throughout.
+        @event.listens_for(engine, "connect")
+        def _use_utc(connection, _record):
+            with connection.cursor() as cursor:
+                cursor.execute("SET TIME ZONE 'UTC'")
+            connection.commit()
+
     if url.startswith("sqlite") and foreign_keys:
         # SQLite ignores foreign keys unless asked.
         @event.listens_for(engine, "connect")

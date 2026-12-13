@@ -36,6 +36,15 @@ ROUTINE = {
     "Cocoa Night Cream": (("pm",), 0.25),
     "BHA Liquid": (("pm",), 0.35),
 }
+# product name -> (opened this many days ago, good for months): a shelf with fresh and nearly finished jars.
+OPENED = {
+    "Milk Cleanser": (12, 12),
+    "Niacinamide Serum": (75, 6),
+    "Mineral SPF": (40, 12),
+    "Ceramide Cream": (161, 6),
+    "Cocoa Night Cream": (120, 12),
+    "BHA Liquid": (200, 12),
+}
 
 
 def _wipe(db: Session) -> None:
@@ -68,8 +77,9 @@ def seed_demo(db: Session, seed: int = DEMO_SEED) -> User:
         db.add(product)
         set_ingredients(db, product, text)
         db.flush()
+        opened_days_ago, months = OPENED[name]
         db.add(UserProduct(user_id=user.id, product_id=product.id, started_on=start,
-                           opened_on=start, expiry_months=12))
+                           opened_on=today - timedelta(days=opened_days_ago), expiry_months=months))
         products[name] = product
 
     used = {name: rng.random(DAYS) < share for name, (_, share) in ROUTINE.items()}

@@ -1,0 +1,29 @@
+# Render Blueprint for the API. Click-by-click instructions: docs/DEPLOY.md
+services:
+  - type: web
+    name: punica-api
+    runtime: python
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # Migrations run here because Render's pre-deploy step is not available on the free plan.
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.1
+      - key: DATABASE_URL
+        sync: false # you paste it: the Supabase "Session pooler" URL
+      - key: ALLOWED_ORIGINS
+        sync: false # your Vercel address
+      - key: JWT_SECRET
+        generateValue: true
+      - key: AI_PROVIDER
+        value: mock
+      - key: VAPID_PUBLIC_KEY
+        sync: false # optional, for push reminders
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false

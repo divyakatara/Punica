@@ -2,7 +2,7 @@
 
 const BASE_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
 const TOKEN_KEY = 'punica.token';
-const TIMEOUT_MS = 30000;
+const TIMEOUT_MS = 90000; // a sleeping free-tier server takes about a minute to wake
 
 export const tokenStore = {
   get: () => localStorage.getItem(TOKEN_KEY),

@@ -73,3 +73,8 @@ Choices made during the unattended build, with reasons.
 | 67 | **Bug fixed:** soft background shapes made phone pages wider than the screen. | The phone zoomed out to fit them. The browser check had missed it; it now compares against the device width. |
 | 68 | Before publishing: the audit moved to `docs/`, and `backend/legacy_reference/` was deleted. This replaces decisions 1 and 3. | The old code is not part of the product. The originals are untouched in the two source folders, and it remains in git history. |
 | 69 | Git history was scanned for secrets by pattern and by the actual values in local `.env` files: none found, so no keys were rotated. | The one match was an old `localhost` database address with no credentials. |
+| 70 | `CORS_ORIGINS` (a JSON list) became `ALLOWED_ORIGINS` (comma-separated, trailing slashes ignored). | Easier to type into a hosting dashboard without breaking it. |
+| 71 | After migrating PostgreSQL, row-level security is switched on for every table, with no policies. | Supabase can serve tables over a public web API; this stops that API reading them, including password hashes. The app connects as the table owner and is unaffected. |
+| 72 | Migrations run in Render's start command, and the demo account is seeded from the owner's computer. | The free plan has no pre-deploy step and no shell. |
+| 73 | The frontend waits 90 seconds for the API (was 30). | A sleeping free instance takes about a minute to wake. |
+| 74 | The demo shelf has varied opened dates. | Every jar looked the same and the demo showed no reminders. Trigger data is unchanged. |

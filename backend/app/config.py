@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./punica.db"
     jwt_secret: str = ""
     access_token_minutes: int = 60 * 24 * 7
-    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"  # comma-separated
 
     ai_provider: Literal["mock", "gemini", "anthropic"] = "mock"
     gemini_api_key: str = ""
@@ -31,6 +31,11 @@ class Settings(BaseSettings):
     vapid_private_key: str = ""
     vapid_subject: str = ""
     scheduler_enabled: bool = True
+
+    @property
+    def cors_origins(self) -> list[str]:
+        # Browsers send the origin without a trailing slash, so one pasted with it must still match.
+        return [origin.strip().rstrip("/") for origin in self.allowed_origins.split(",") if origin.strip()]
 
     @property
     def push_configured(self) -> bool:

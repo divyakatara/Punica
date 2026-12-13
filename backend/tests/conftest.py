@@ -8,7 +8,7 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import sessionmaker
-from sqlalchemy.pool import StaticPool
+from sqlalchemy.pool import NullPool, StaticPool
 
 from app.db import Base, get_db, make_engine
 from app.main import app
@@ -27,7 +27,12 @@ def no_network(monkeypatch):
 
 @pytest.fixture
 def session_factory():
-    engine = make_engine("sqlite://", poolclass=StaticPool)
+    url = os.environ.get("TEST_DATABASE_URL")
+    if url:
+        engine = make_engine(url, poolclass=NullPool)
+        Base.metadata.drop_all(engine)  # a throwaway database: every test starts empty
+    else:
+        engine = make_engine("sqlite://", poolclass=StaticPool)
     Base.metadata.create_all(engine)
     yield sessionmaker(bind=engine, expire_on_commit=False)
     engine.dispose()
