@@ -177,9 +177,9 @@ API starts.
 
 ## Putting the code on GitHub
 
-This is already done: the code is in the private repository
-<https://github.com/divyakatara/Punica>, and `git push` sends new commits there. The commands below are
-only for recreating it under another account. In that case, first run `git remote remove origin`.
+This is already done: the code is at <https://github.com/divyakatara/Punica>, and `git push` sends new
+commits there. The commands below are only for recreating it under another account. In that case,
+first run `git remote remove origin`.
 With the [GitHub CLI](https://cli.github.com) signed in to that account (`gh auth status`):
 
 ```powershell
